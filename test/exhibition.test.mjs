@@ -1,6 +1,8 @@
 import test from 'node:test';
 import {
+  countLine,
   historyFrames,
+  publicEvents,
   slotStatus,
   updateRetirements,
   mergeHistory,
@@ -22,19 +24,14 @@ const entry = (id, at, end = null) => ({
   removed_at: end,
 });
 const time = (n) => new Date(n * 60000).toISOString();
-test('history starts empty, preserves founding credit and shows the retired entry only between arrival and removal', () => {
+test('history starts empty, preserves founding credit and never shows a removed schedule', () => {
   const steps = historyFrames(pub, [entry('f017', time(4)), entry('f004', time(2), time(3))]);
   assert.deepEqual(
     steps.map((frame) => frame.ids),
-    [
-      [],
-      ['f001', 'f002', 'f003'],
-      ['f001', 'f002', 'f003', 'f004'],
-      ['f001', 'f002', 'f003'],
-      pub.map((p) => p.id),
-    ],
+    [[], ['f001', 'f002', 'f003'], pub.map((p) => p.id)],
   );
-  assert.equal(steps[2].handle, '~route-builder');
+  assert.ok(steps.every((frame) => frame.kind !== 'removed' && !frame.ids.includes('f004')));
+  assert.equal(steps.at(-1).handle, '~route-builder');
   assert.equal(steps.at(-1).at, time(4));
 });
 test('history finishes at the published set during desk/index lag and offline', () => {
@@ -79,16 +76,50 @@ test('a removal survives an empty poll and an old acceptance; a later acceptance
   assert.deepEqual([...update('f004', 'accepted', 7)], ['f004']);
 });
 
-test('an earlier occupant retains their own credit and never borrows the later schedule artwork', () => {
+test('a refill after a removal arrives like any other schedule and the earlier occupant never appears', () => {
   const prior = entry('f017', time(1), time(3));
   prior.handle = '~earlier';
   const frames = historyFrames(pub, [entry('f017', time(4)), prior]);
-  const first = frames.find((frame) => frame.kind === 'accepted');
-  assert.deepEqual(
-    first.archives?.map((row) => [row.id, row.handle]),
-    [['f017', '~earlier']],
-  );
-  assert.deepEqual(frames.at(-1).archives, []);
+  const arrivals = frames.filter((frame) => frame.kind === 'accepted');
+  assert.deepEqual(arrivals.map((frame) => [frame.id, frame.handle, frame.at]), [['f017', '~route-builder', time(4)]]);
+  assert.ok(frames.every((frame) => frame.archives.length === 0 && frame.handle !== '~earlier'));
+});
+
+test('the public feed drops removal events and every event of a removed occupant', () => {
+  const events = [
+    { item_id: 'f017', kind: 'claimed', at: time(1) },
+    { item_id: 'f017', kind: 'accepted', at: time(2), handle: '~earlier' },
+    { item_id: 'f017', kind: 'removed', at: time(3) },
+    { item_id: 'f017', kind: 'claimed', at: time(4) },
+    { item_id: 'f017', kind: 'accepted', at: time(5), handle: '~refill' },
+    { item_id: 'f018', kind: 'accepted', at: time(2) },
+  ];
+  const shown = publicEvents(events);
+  assert.deepEqual(shown.map((e) => [e.item_id, e.kind, e.at]), [
+    ['f017', 'claimed', time(4)],
+    ['f017', 'accepted', time(5)],
+    ['f018', 'accepted', time(2)],
+  ]);
+  // A removal known only from the timeline still hides the earlier occupant.
+  const fromTimeline = publicEvents([{ item_id: 'f019', kind: 'accepted', at: time(1) }], [
+    { item_id: 'f019', accepted_at: time(1), removed_at: time(2) },
+  ]);
+  assert.deepEqual(fromTimeline, []);
+});
+
+test('one count line separates founding schedules from contributors and reads open and tickets from the desk', () => {
+  const schedules = ['f001', 'f002', 'f003', 'f017', 'f019', 'f031'].map((id) => ({ id }));
+  const board = {
+    project: { slug: 'rescue-routes' },
+    counters: { open: 24, merged: 5 },
+    items: Array.from({ length: 29 }, (_, i) => ({ item_id: 'f' + String(i + 5).padStart(3, '0') })),
+  };
+  assert.equal(countLine(schedules, board), '8 schedules built: 3 founding, 5 by contributors · 24 open of 29 tickets');
+  for (const failed of [null, { project: { slug: 'rescue-routes' }, items: [] }, { project: { slug: 'other' }, counters: { open: 1, merged: 1 }, items: [] }]) {
+    const line = countLine(schedules, failed);
+    assert.equal(line, '6 schedules built: 3 founding, 3 by contributors');
+    assert.doesNotMatch(line, /open|ticket/);
+  }
 });
 
 test('an accepted arrival waiting on Pages takes precedence over an older open board response', () => {

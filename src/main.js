@@ -2,7 +2,7 @@ import { clockLabel } from './routing.js';
 import { itineraries, loadIntervals } from './replay.js';
 import { routeExplanation } from './route-explanation.js';
 import { makeMap } from './map.js';
-import {credit, slotStatus} from './exhibition-state.js';
+import {countLine, credit, slotStatus} from './exhibition-state.js';
 import {availabilityOrder, briefBudget, matchesBoard, pollAdmission, readBriefText, readOpening} from './desk-state.js';
 const $ = (id) => document.getElementById(id);
 const node = (tag, text, cls) => {
@@ -26,6 +26,8 @@ let book,
   request = 0,
   filter = 'All',
   shown = 4;
+// The last good desk board read on this page; never a local total.
+let countBoard = null;
 let deskView = {accepted:new Set(),board:null,live:[],retired:new Set(['f004']),available:false};
 const shiftCache = new Map();
 async function json(url) {
@@ -217,8 +219,16 @@ function catalogue() {
     a.append(img, div);
     cards.append(a);
   }
-  $('piece-count').textContent = pieces.length + ' schedules';
+  renderCount();
   return pieces;
+}
+export function noteCountBoard(board) {
+  if (board) countBoard = board;
+  renderCount();
+}
+export function renderCount() {
+  if (!book || document.body?.classList.contains('history-mode')) return;
+  $('piece-count').textContent = countLine(book.schedules, countBoard);
 }
 const checks = new Map();
 const observations = availabilityOrder();
@@ -459,7 +469,7 @@ function studySelection() {
   const items = studies.filter(i => (filter === 'All' || i.detail.tier === filter) &&
     (i.item_id + ' ' + i.title).toLowerCase().includes(query));
   $('slot-count').textContent = $('study-search').disabled
-    ? 'Study catalogue unavailable. Reload to try again.' : items.length + ' studies';
+    ? 'Study catalogue unavailable. Reload to try again.' : items.length + (items.length === 1 ? ' study listed' : ' studies listed');
   $('open-count').textContent = deskView.available && !$('study-search').disabled
     ? studies.filter(i => statusFor(i).kind === 'open').length + ' open on the desk'
     : 'Live count unavailable';

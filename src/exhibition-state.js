@@ -31,6 +31,8 @@ export function slotStatus(item, board, live, retired, published, accepted = new
   return { kind: board ? 'unavailable' : 'unknown' };
 }
 
+// The public replay shows arrivals only. A removed schedule never appears in it,
+// and a refill of its slot arrives like any other schedule.
 export function historyFrames(published, rows) {
   const current = new Set(published.map((p) => p.id));
   const events = [];
@@ -38,36 +40,61 @@ export function historyFrames(published, rows) {
   for (const row of rows) {
     const { item_id: id, accepted_at: start, removed_at: end } = row;
     if (!slotId.test(id) || !Number.isFinite(Date.parse(start))) continue;
-    const removed = Number.isFinite(Date.parse(end)) && Date.parse(end) >= Date.parse(start);
-    if (!removed && !current.has(id)) continue;
-    const data = { id, title: row.title, handle: credit(row.handle), archived: removed, start };
-    events.push({ ...data, at: start, kind: 'accepted' });
+    if (Number.isFinite(Date.parse(end)) || !current.has(id)) continue;
+    events.push({ id, title: row.title, handle: credit(row.handle), start, at: start, kind: 'accepted' });
     dated.add(id);
-    if (removed) events.push({ ...data, at: end, kind: 'removed' });
   }
   events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id));
   const undated = [...current].filter((id) => !dated.has(id));
   const frames = [{ kind: 'start', ids: [], archives: [] }];
   if (undated.length) frames.push({ kind: 'published', ids: undated, archives: [] });
   const ids = new Set(undated);
-  const occupants = new Map();
-  const archives = new Map();
   for (const event of events) {
-    if (event.kind === 'accepted') {
-      occupants.set(event.id, event.start);
-      ids.add(event.id);
-      if (event.archived) archives.set(event.id, event);
-      else archives.delete(event.id);
-    } else if (occupants.get(event.id) === event.start) {
-      ids.delete(event.id);
-      archives.delete(event.id);
-    }
-    frames.push({ ...event, ids: [...ids], archives: [...archives.values()] });
+    ids.add(event.id);
+    frames.push({ ...event, ids: [...ids], archives: [] });
   }
-  if (archives.size || current.size !== ids.size || [...current].some((id) => !ids.has(id))) {
+  if (current.size !== ids.size || [...current].some((id) => !ids.has(id))) {
     frames.push({ kind: 'published', ids: [...current], archives: [] });
   }
   return frames;
+}
+
+// Desk events fit for the public feed: no removal events, and nothing from a
+// removed occupant of a slot (anything at or before that slot's latest removal).
+export function publicEvents(events, rows = []) {
+  const cut = new Map();
+  const note = (id, at) => {
+    const ms = Date.parse(at);
+    if (Number.isFinite(ms) && !(cut.get(id) >= ms)) cut.set(id, ms);
+  };
+  for (const e of events || []) if (e?.kind === 'removed') note(e.item_id, e.at);
+  for (const r of rows || []) if (r?.removed_at) note(r.item_id, r.removed_at);
+  return (events || []).filter(
+    (e) => e && e.kind !== 'removed' && !(Date.parse(e.at) <= (cut.get(e.item_id) ?? -Infinity)),
+  );
+}
+
+// One count line. Built schedules split into founding pieces (in the book but
+// not desk tickets) and contributors' pieces (merged desk tickets). Open and
+// ticket numbers come only from the desk board read; without it, local data
+// gives the built part and no open or ticket numbers.
+export function countLine(schedules, board) {
+  const tickets =
+    board?.project?.slug === 'rescue-routes' && Array.isArray(board.items)
+      ? new Set(board.items.map((row) => row?.item_id))
+      : null;
+  const merged = Number(board?.counters?.merged);
+  const open = Number(board?.counters?.open);
+  const desk = Boolean(tickets) && Number.isInteger(merged) && Number.isInteger(open);
+  const founding = schedules.filter((s) =>
+    desk ? !tickets.has(s.id) : Number(String(s.id).slice(1)) <= 4,
+  ).length;
+  const contributed = desk ? merged : schedules.length - founding;
+  const built = founding + contributed;
+  const line =
+    built + (built === 1 ? ' schedule' : ' schedules') + ' built: ' + founding + ' founding, ' +
+    contributed + ' by contributors';
+  return desk ? line + ' · ' + open + ' open of ' + tickets.size + ' tickets' : line;
 }
 
 export function mergeHistory(rows, events) {

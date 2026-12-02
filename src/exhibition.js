@@ -1,5 +1,5 @@
-import { availabilityEpoch, startBoardRead, settleDeskFact, applyDeskView, currentBook, currentShift, mapPoint, pause, screenPoint } from './main.js';
-import { credit, mergeHistory, slotId, updateRetirements } from './exhibition-state.js';
+import { availabilityEpoch, startBoardRead, settleDeskFact, applyDeskView, currentBook, currentShift, mapPoint, noteCountBoard, pause, renderCount, screenPoint } from './main.js';
+import { credit, mergeHistory, publicEvents, slotId, updateRetirements } from './exhibition-state.js';
 import { bookHistory } from './book-history.js';
 import { connectVisitors } from './visitors.js';
 
@@ -33,6 +33,7 @@ const redrawHistory = bookHistory({
   leavePresence,
   timeline: history,
   getRows: () => historyRows,
+  renderCount,
 });
 let source = currentBook(),
   timer,
@@ -51,7 +52,8 @@ function relative(at) {
 function strip(activity, live, retired) {
   const schedules = currentBook()?.schedules || [];
   const arrivals = new Map();
-  for (const e of activity?.events || []) {
+  const events = publicEvents(activity?.events, historyRows).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  for (const e of events) {
     if (e.kind === 'accepted' && !retired.has(e.item_id)) arrivals.set(e.item_id, e);
   }
   const lines = live.map((row) =>
@@ -134,6 +136,7 @@ async function poll() {
       if (!current()) return;
       validBoard = board?.project?.slug === 'rescue-routes' && Array.isArray(board.items) ? board : null;
       settleDeskFact(order, 'board', validBoard);
+      noteCountBoard(validBoard);
     }),
     read('./schedules/index.json').then(data => {
       if (!current()) return;

@@ -1,6 +1,6 @@
 import { historyFrames } from './exhibition-state.js';
 
-export function bookHistory({ currentBook, pause, leavePresence, timeline, getRows }) {
+export function bookHistory({ currentBook, pause, leavePresence, timeline, getRows, renderCount }) {
   const $ = (id) => document.getElementById(id);
   const panel = $('book-history'),
     slider = $('history-slider'),
@@ -20,14 +20,7 @@ export function bookHistory({ currentBook, pause, leavePresence, timeline, getRo
     if (!frame) return;
     slider.value = position;
     const visible = new Set(frame.ids);
-    for (const row of frame.archives) visible.delete(row.id);
     for (const card of $('cards').children) card.hidden = !visible.has(card.hash.slice(1));
-    const archived = frame.archives.map((row) => {
-      const card = document.createElement('p');
-      card.textContent = row.title + ' · ' + row.handle + ' · Historical schedule';
-      return card;
-    });
-    $('archive-cards').replaceChildren(...archived);
     const date = frame.at
       ? new Date(frame.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
       : '';
@@ -36,7 +29,7 @@ export function bookHistory({ currentBook, pause, leavePresence, timeline, getRo
         ? 'Before the book opened'
         : frame.kind === 'published'
           ? 'Published schedules without a desk date'
-          : (frame.kind === 'removed' ? 'Removed ' : 'Added ') +
+          : 'Added ' +
             frame.id.toUpperCase() +
             ' · ' +
             frame.title +
@@ -86,7 +79,7 @@ export function bookHistory({ currentBook, pause, leavePresence, timeline, getRo
       ? 'Desk history unavailable. Showing the published book.'
       : history.truncated
         ? 'Partial desk history with the published collection.'
-        : 'Follow schedules as they enter and leave the collection.';
+        : 'Follow schedules as they arrive in the collection.';
     rebuild();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) play();
   }
@@ -96,9 +89,8 @@ export function bookHistory({ currentBook, pause, leavePresence, timeline, getRo
     panel.hidden = true;
     document.body.classList.remove('history-mode');
     document.dispatchEvent(new Event('dispatchhistorychange'));
-    $('archive-cards').replaceChildren();
     for (const card of $('cards').children) card.hidden = false;
-    $('piece-count').textContent = $('cards').children.length + ' schedules';
+    renderCount();
     if (focus) link.focus();
   }
   function changeUrl(replay) {
