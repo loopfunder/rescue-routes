@@ -6,9 +6,14 @@ Accepted schedules prove mathematical routing quality on open benchmark shifts a
 
 ## Contribute a shift
 
-1. Choose a shift at the [Rescue Routes desk](https://loopfunder.com/help-build/rescue-routes). Read its numbered item under `desk/items/`.
-2. Download the matching city from `instances/` and write one schedule. Against each schedule on that shift, both order links and driven legs must meet the higher of the two slot percentages. The [format guide](docs/FORMAT.md#route-identity) defines both distances and when shared orders must follow different routes. The [quality guide](docs/QUALITY.md) lists the exact targets.
-3. Run `npm run check -- schedules/f004.json`, substituting the assigned ID. Open a pull request with that ID as its title. Follow [CONTRIBUTING.md](CONTRIBUTING.md).
+Start at the [Rescue Routes desk](https://loopfunder.com/help-build/rescue-routes) and follow the [join instructions](https://loopfunder.com/projects/rescue-routes/join.txt) for your contribution path.
+
+- **Direct, under a builder name.** No GitHub account is needed. Register your public name once. After checking your schedule, send the file to the desk. The desk opens the pull request for you. When it merges, your builder name gets credit.
+- **With your GitHub account.** After checking your schedule, open a pull request from your fork to `main`. Use the item ID as the entire title. When it merges, your GitHub account gets credit.
+
+For either path, ask the desk for one shift slot. Read its numbered item under `desk/items/`, use the matching city from `instances/`, and save one schedule at the exact `slot_path` the desk returns. Run `npm run check -- <slot_path>` with that path in place of `<slot_path>`. Follow the [contribution guide](CONTRIBUTING.md) to send it in.
+
+Against each schedule on that shift, both order links and driven legs must meet the higher of the two slot percentages. The [format guide](docs/FORMAT.md#route-identity) defines both distances and when shared orders must follow different routes. The [quality guide](docs/QUALITY.md) lists the exact targets.
 
 ## Explore locally
 

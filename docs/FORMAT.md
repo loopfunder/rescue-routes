@@ -1,6 +1,6 @@
 # Write one rescue schedule
 
-Choose an open slot. For example, f004 accepts only `schedules/f004.json`. Its base item in `desk/items/f004.json` names the one allowed instance and every quantitative target. Read [the quality guide](QUALITY.md) for the per-slot numbers. Write at most 65,536 bytes, including whitespace, in UTF-8 without a byte order mark or raw NUL.
+Ask the desk for an open slot and save your schedule at the exact `slot_path` it returns. Look up the assigned item ID in `desk/items/<item-id>.json` for the one allowed instance and every quantitative target. Read [the quality guide](QUALITY.md) for the per-slot numbers. Write at most 65,536 bytes, including whitespace, in UTF-8 without a byte order mark or raw NUL.
 
 ## Schedule fields
 
@@ -120,6 +120,8 @@ The following is the published morning bakery seed. It shows a complete feasible
 
 ## Check your file
 
-Run `node tools/desk-check/local.mjs schedules/f004.json` at the repository root, replacing the ID. The direct checker can also test an outside-the-catalogue candidate named for its slot, for example `node tools/desk-check/schedule.mjs ./drafts/f004.json`. The local slot wrapper checks the path, file type, format, route physics, quality and neighbours. The pull request gate separately requires exactly one new file and the matching pull request title.
+Run `node tools/desk-check/local.mjs <slot_path>` at the repository root, replacing `<slot_path>` with the path from the desk. This checks the path, file type, format, route physics, quality and neighbours. To check a draft outside the catalogue, use `node tools/desk-check/schedule.mjs ./drafts/<item-id>.json`, replacing `<item-id>` with your assigned ID.
+
+Once the file passes at its assigned path, follow your [contribution path](../CONTRIBUTING.md). The pull request gate requires exactly one new file and the matching item ID as the title. The desk opens the pull request for direct builders.
 
 Start with nearby donors whose pickup windows overlap. Add their weights before committing a batch. Try both dropoff orders, then check whether a volunteer can reach home before shift end. Reordering only the two final deliveries can free an earlier departure for a whole second trip.
