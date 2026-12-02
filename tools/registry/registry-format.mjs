@@ -45,7 +45,7 @@ export function main() {
     'Indexed ' +
       schedules.length +
       ' schedules and ' +
-      (items.length - schedules.length) +
-      ' open shifts.',
+      items.filter(i => Number(i.item_id.slice(1)) > 4 && !schedules.some(s => s.id === i.item_id)).length +
+      ' unfilled source studies.',
   );
 }

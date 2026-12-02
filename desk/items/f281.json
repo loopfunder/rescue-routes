@@ -1,0 +1,39 @@
+{
+  "item_id": "f281",
+  "title": "Spruce Oven district",
+  "brief": "Route bread racks from Spruce collection counters to receiving kitchens. Oven racks arrive in quick waves. Group nearby collections before returning to the breakfast rooms. Fit 26 offers around 4 depot shifts. The sequential dispatcher moves 119 kg in 182 driving minutes. Deliver at least 127 kg across 9 or more orders. Return at least 3 volunteers home within 180 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 127 kg across 9 or more orders. Return at least 3 volunteers home within 180 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f281.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "spruce-oven-district",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 127,
+    "min_orders": 9,
+    "max_drive_min": 180,
+    "min_volunteers": 3,
+    "min_pooled": 3,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route bread racks from Spruce collection counters to receiving kitchens. Oven racks arrive in quick waves. Group nearby collections before returning to the breakfast rooms. Fit 26 offers around 4 depot shifts. The sequential dispatcher moves 119 kg in 182 driving minutes.",
+    "preview": "thumbs/slot-f281.svg",
+    "effort": {
+      "minutes": 17,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 4 depots and 26 offers."
+    },
+    "needs": [
+      "Deliver at least 127 kg across 9 or more orders.",
+      "Return at least 3 volunteers home within 180 driving minutes in total.",
+      "Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

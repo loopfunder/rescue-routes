@@ -6,7 +6,7 @@ Ask the desk for an open slot and save your schedule at the exact `slot_path` it
 
 | Field | Rule |
 | --- | --- |
-| id | Exact slot ID and filename stem, f001 through f033. The first three IDs are reserved. |
+| id | Exact slot ID and filename stem, as listed in the source item. f001–f003 are founders and f004 is retired. New studies use f101–f300. |
 | instance | Exact base item instance name. Only the base configuration selects the file. |
 | title | 1–60 plain-text characters. |
 | notes | Up to 280 plain-text characters selecting a route detail as described below. |
@@ -21,7 +21,7 @@ Titles and notes must start with an ASCII letter or digit, have no trailing spac
 
 ### Explain a route choice
 
-For f004 through f033, write exactly one of the five statements below as the entire `notes` string. Substitute IDs from the same route. Each form supplies at least four distinct words. Use ASCII letters and digits. Letter case is ignored, including in the IDs written in the statement. Use one or more ordinary ASCII spaces between words. Start with the first letter and end with the last word or one immediately adjacent period. Count all spaces and the optional period toward the 280-character limit. Reasons, extra clauses and additional sentences reject the schedule.
+For any contributor shift, write exactly one of the five statements below as the entire `notes` string. Substitute IDs from the same route. Each form supplies at least four distinct words. Use ASCII letters and digits. Letter case is ignored, including in the IDs written in the statement. Use one or more ordinary ASCII spaces between words. Start with the first letter and end with the last word or one immediately adjacent period. Count all spaces and the optional period toward the 280-character limit. Reasons, extra clauses and additional sentences reject the schedule.
 
 | Complete statement | What must happen |
 | --- | --- |

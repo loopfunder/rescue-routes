@@ -1,0 +1,39 @@
+{
+  "item_id": "f271",
+  "title": "Slate Oven district",
+  "brief": "Route bread racks from Slate collection counters to receiving kitchens. Oven racks arrive in quick waves. Group nearby collections before returning to the breakfast rooms. Fit 64 offers around 8 depot shifts. The sequential dispatcher moves 290 kg in 410 driving minutes. Deliver at least 328 kg across 22 or more orders. Return at least 6 volunteers home within 393 driving minutes in total. Pool at least 8 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 328 kg across 22 or more orders. Return at least 6 volunteers home within 393 driving minutes in total. Pool at least 8 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f271.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "slate-oven-district",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 328,
+    "min_orders": 22,
+    "max_drive_min": 393,
+    "min_volunteers": 6,
+    "min_pooled": 8,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Route bread racks from Slate collection counters to receiving kitchens. Oven racks arrive in quick waves. Group nearby collections before returning to the breakfast rooms. Fit 64 offers around 8 depot shifts. The sequential dispatcher moves 290 kg in 410 driving minutes.",
+    "preview": "thumbs/slot-f271.svg",
+    "effort": {
+      "minutes": 40,
+      "model": "standard",
+      "why": "Compare alternative pickup orders and remove long empty returns across 8 depots and 64 offers."
+    },
+    "needs": [
+      "Deliver at least 328 kg across 22 or more orders.",
+      "Return at least 6 volunteers home within 393 driving minutes in total.",
+      "Pool at least 8 pickups and leave 3 minutes of transit slack on every delivery.",
+      "Change at least 18% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

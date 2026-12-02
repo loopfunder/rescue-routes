@@ -1,0 +1,39 @@
+{
+  "item_id": "f105",
+  "title": "Aspen Lunch arcade",
+  "brief": "Route prepared lunches from Aspen collection counters to receiving kitchens. Lunch trays arrive in later waves. Compare waiting at a counter with leaving for an early delivery. Fit 50 offers around 6 depot shifts. The sequential dispatcher moves 148 kg in 252 driving minutes. Deliver at least 168 kg across 14 or more orders. Return at least 5 volunteers home within 241 driving minutes in total. Pool at least 6 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 168 kg across 14 or more orders. Return at least 5 volunteers home within 241 driving minutes in total. Pool at least 6 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f105.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "aspen-lunch-arcade",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 168,
+    "min_orders": 14,
+    "max_drive_min": 241,
+    "min_volunteers": 5,
+    "min_pooled": 6,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Route prepared lunches from Aspen collection counters to receiving kitchens. Lunch trays arrive in later waves. Compare waiting at a counter with leaving for an early delivery. Fit 50 offers around 6 depot shifts. The sequential dispatcher moves 148 kg in 252 driving minutes.",
+    "preview": "thumbs/slot-f105.svg",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "why": "Compare alternative pickup orders and remove long empty returns across 6 depots and 50 offers."
+    },
+    "needs": [
+      "Deliver at least 168 kg across 14 or more orders.",
+      "Return at least 5 volunteers home within 241 driving minutes in total.",
+      "Pool at least 6 pickups and leave 3 minutes of transit slack on every delivery.",
+      "Change at least 18% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

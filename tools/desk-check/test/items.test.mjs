@@ -8,7 +8,7 @@ import { greedy } from '../../greedy.mjs';
 const read = (p) => JSON.parse(readFileSync(p));
 const items = buildAllItems();
 test('generator reproduces every slot, including the three balanced open tiers', () => {
-  assert.equal(items.length, 33);
+  assert.equal(items.length, 233);
   assert.deepEqual(
     readdirSync('desk/items').sort(),
     items.map((i) => i.item_id + '.json'),
@@ -20,7 +20,7 @@ test('generator reproduces every slot, including the three balanced open tiers',
     ['standard', 3],
     ['showcase', 6],
   ]) {
-    const assigned = items.slice(3).filter((i) => i.detail.tier === tier);
+    const assigned = items.slice(3,33).filter((i) => i.detail.tier === tier);
     assert.equal(assigned.length, 10);
     assert.ok(assigned.every((i) => i.points === value));
   }

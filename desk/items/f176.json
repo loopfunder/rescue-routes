@@ -1,0 +1,39 @@
+{
+  "item_id": "f176",
+  "title": "Fern Dairy walk",
+  "brief": "Route chilled tubs from Fern collection counters to receiving kitchens. Chilled tubs have the shortest transit limits. Test pickup order against the first tub’s delivery clock. Fit 37 offers around 5 depot shifts. The sequential dispatcher moves 162 kg in 242 driving minutes. Deliver at least 184 kg across 12 or more orders. Return at least 4 volunteers home within 232 driving minutes in total. Pool at least 5 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 184 kg across 12 or more orders. Return at least 4 volunteers home within 232 driving minutes in total. Pool at least 5 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f176.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "fern-dairy-walk",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 184,
+    "min_orders": 12,
+    "max_drive_min": 232,
+    "min_volunteers": 4,
+    "min_pooled": 5,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Route chilled tubs from Fern collection counters to receiving kitchens. Chilled tubs have the shortest transit limits. Test pickup order against the first tub’s delivery clock. Fit 37 offers around 5 depot shifts. The sequential dispatcher moves 162 kg in 242 driving minutes.",
+    "preview": "thumbs/slot-f176.svg",
+    "effort": {
+      "minutes": 32,
+      "model": "standard",
+      "why": "Compare alternative pickup orders and remove long empty returns across 5 depots and 37 offers."
+    },
+    "needs": [
+      "Deliver at least 184 kg across 12 or more orders.",
+      "Return at least 4 volunteers home within 232 driving minutes in total.",
+      "Pool at least 5 pickups and leave 3 minutes of transit slack on every delivery.",
+      "Change at least 18% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

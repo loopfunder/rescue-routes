@@ -1,0 +1,39 @@
+{
+  "item_id": "f200",
+  "title": "Hazel Closing market",
+  "brief": "Route mixed baskets from Hazel collection counters to receiving kitchens. Stalls release baskets in waves. Try a later departure against a second collection loop. Fit 18 offers around 3 depot shifts. The sequential dispatcher moves 121 kg in 156 driving minutes. Deliver at least 129 kg across 9 or more orders. Return at least 2 volunteers home within 154 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 129 kg across 9 or more orders. Return at least 2 volunteers home within 154 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f200.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "hazel-closing-market",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 129,
+    "min_orders": 9,
+    "max_drive_min": 154,
+    "min_volunteers": 2,
+    "min_pooled": 3,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route mixed baskets from Hazel collection counters to receiving kitchens. Stalls release baskets in waves. Try a later departure against a second collection loop. Fit 18 offers around 3 depot shifts. The sequential dispatcher moves 121 kg in 156 driving minutes.",
+    "preview": "thumbs/slot-f200.svg",
+    "effort": {
+      "minutes": 14,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 3 depots and 18 offers."
+    },
+    "needs": [
+      "Deliver at least 129 kg across 9 or more orders.",
+      "Return at least 2 volunteers home within 154 driving minutes in total.",
+      "Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

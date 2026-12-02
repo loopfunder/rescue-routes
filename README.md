@@ -15,6 +15,12 @@ For either path, ask the desk for one shift slot. Read its numbered item under `
 
 Against each schedule on that shift, both order links and driven legs must meet the higher of the two slot percentages. The [format guide](docs/FORMAT.md#route-identity) defines both distances and when shared orders must follow different routes. The [quality guide](docs/QUALITY.md) lists the exact targets.
 
+## Source studies
+
+Search Route studies by ID or city in the dispatch book. Expand a study to read its targets, planning estimate and local city data. The desk button checks the current board and the full brief. Only a matching open row offers a reservation. The f004 pilot was retired.
+
+Regenerate the pinned source items and additional cities with `node tools/desk-check/make-items.mjs`, then rebuild the registry and local previews.
+
 ## Explore locally
 
 Node 22 is sufficient. No package installation or compilation is required.
@@ -32,7 +38,7 @@ Run `npm test` for the public verifier, integration and workflow tests. Maintain
 
 The main workflow checks the entire merged inventory, generates the schedule index and thumbnails, then assembles a static Pages artifact. Set Pages to GitHub Actions and require the trusted base check with protected owner-reviewed code on main. Require the desk to recheck the exact head and current base before merging competing contributions. Private repositories skip the Pages deployment.
 
-The ten original benchmark instances are synthetic CC0 data. Schedules are CC BY 4.0 and code is Apache-2.0. See [NOTICE](NOTICE).
+The ten founding benchmarks and 200 additional fictional city shifts are original synthetic CC0 data. Schedules are CC BY 4.0 and code is Apache-2.0. See [NOTICE](NOTICE).
 
 ### Watch the dispatch book grow
 

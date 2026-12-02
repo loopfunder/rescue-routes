@@ -1,0 +1,39 @@
+{
+  "item_id": "f194",
+  "title": "Hazel Quayside sheds",
+  "brief": "Route dockside greens from Hazel collection counters to receiving kitchens. The sheds sit well back from the kitchens. Pool loads to limit repeated crossings. Fit 38 offers around 5 depot shifts. The sequential dispatcher moves 173 kg in 278 driving minutes. Deliver at least 184 kg across 12 or more orders. Return at least 3 volunteers home within 275 driving minutes in total. Pool at least 4 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 184 kg across 12 or more orders. Return at least 3 volunteers home within 275 driving minutes in total. Pool at least 4 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f194.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "hazel-quayside-sheds",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 184,
+    "min_orders": 12,
+    "max_drive_min": 275,
+    "min_volunteers": 3,
+    "min_pooled": 4,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route dockside greens from Hazel collection counters to receiving kitchens. The sheds sit well back from the kitchens. Pool loads to limit repeated crossings. Fit 38 offers around 5 depot shifts. The sequential dispatcher moves 173 kg in 278 driving minutes.",
+    "preview": "thumbs/slot-f194.svg",
+    "effort": {
+      "minutes": 20,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 5 depots and 38 offers."
+    },
+    "needs": [
+      "Deliver at least 184 kg across 12 or more orders.",
+      "Return at least 3 volunteers home within 275 driving minutes in total.",
+      "Pool at least 4 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

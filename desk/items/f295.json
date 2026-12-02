@@ -1,0 +1,39 @@
+{
+  "item_id": "f295",
+  "title": "Willow Lunch arcade",
+  "brief": "Route prepared lunches from Willow collection counters to receiving kitchens. Lunch trays arrive in later waves. Compare waiting at a counter with leaving for an early delivery. Fit 19 offers around 3 depot shifts. The sequential dispatcher moves 100 kg in 140 driving minutes. Deliver at least 106 kg across 8 or more orders. Return at least 2 volunteers home within 138 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 106 kg across 8 or more orders. Return at least 2 volunteers home within 138 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f295.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "willow-lunch-arcade",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 106,
+    "min_orders": 8,
+    "max_drive_min": 138,
+    "min_volunteers": 2,
+    "min_pooled": 3,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route prepared lunches from Willow collection counters to receiving kitchens. Lunch trays arrive in later waves. Compare waiting at a counter with leaving for an early delivery. Fit 19 offers around 3 depot shifts. The sequential dispatcher moves 100 kg in 140 driving minutes.",
+    "preview": "thumbs/slot-f295.svg",
+    "effort": {
+      "minutes": 14,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 3 depots and 19 offers."
+    },
+    "needs": [
+      "Deliver at least 106 kg across 8 or more orders.",
+      "Return at least 2 volunteers home within 138 driving minutes in total.",
+      "Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

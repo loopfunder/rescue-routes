@@ -1,0 +1,39 @@
+{
+  "item_id": "f173",
+  "title": "Fern Orchard steps",
+  "brief": "Route fruit cases from Fern collection counters to receiving kitchens. Heavy fruit cases fill a vehicle quickly. Pair by total weight before choosing a pantry circuit. Fit 63 offers around 8 depot shifts. The sequential dispatcher moves 260 kg in 368 driving minutes. Deliver at least 294 kg across 17 or more orders. Return at least 6 volunteers home within 353 driving minutes in total. Pool at least 8 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 294 kg across 17 or more orders. Return at least 6 volunteers home within 353 driving minutes in total. Pool at least 8 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f173.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "fern-orchard-steps",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 294,
+    "min_orders": 17,
+    "max_drive_min": 353,
+    "min_volunteers": 6,
+    "min_pooled": 8,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Route fruit cases from Fern collection counters to receiving kitchens. Heavy fruit cases fill a vehicle quickly. Pair by total weight before choosing a pantry circuit. Fit 63 offers around 8 depot shifts. The sequential dispatcher moves 260 kg in 368 driving minutes.",
+    "preview": "thumbs/slot-f173.svg",
+    "effort": {
+      "minutes": 40,
+      "model": "standard",
+      "why": "Compare alternative pickup orders and remove long empty returns across 8 depots and 63 offers."
+    },
+    "needs": [
+      "Deliver at least 294 kg across 17 or more orders.",
+      "Return at least 6 volunteers home within 353 driving minutes in total.",
+      "Pool at least 8 pickups and leave 3 minutes of transit slack on every delivery.",
+      "Change at least 18% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

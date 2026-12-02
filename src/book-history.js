@@ -73,6 +73,7 @@ export function bookHistory({ currentBook, pause, leavePresence, timeline, getRo
     stop();
     panel.hidden = false;
     document.body.classList.add('history-mode');
+    document.dispatchEvent(new Event('dispatchhistorychange'));
     frames = [];
     slider.value = 0;
     rebuild();
@@ -94,6 +95,7 @@ export function bookHistory({ currentBook, pause, leavePresence, timeline, getRo
     stop();
     panel.hidden = true;
     document.body.classList.remove('history-mode');
+    document.dispatchEvent(new Event('dispatchhistorychange'));
     $('archive-cards').replaceChildren();
     for (const card of $('cards').children) card.hidden = false;
     $('piece-count').textContent = $('cards').children.length + ' schedules';

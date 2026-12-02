@@ -1,0 +1,39 @@
+{
+  "item_id": "f207",
+  "title": "Juniper Garden allotments",
+  "brief": "Route root vegetables from Juniper collection counters to receiving kitchens. Bulky roots travel a longer corridor. Weigh a fuller vehicle against the time left for its return. Fit 79 offers around 9 depot shifts. The sequential dispatcher moves 289 kg in 436 driving minutes. Deliver at least 353 kg across 18 or more orders. Return at least 9 volunteers home within 405 driving minutes in total. Pool at least 14 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 353 kg across 18 or more orders. Return at least 9 volunteers home within 405 driving minutes in total. Pool at least 14 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f207.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "juniper-garden-allotments",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 353,
+    "min_orders": 18,
+    "max_drive_min": 405,
+    "min_volunteers": 9,
+    "min_pooled": 14,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route root vegetables from Juniper collection counters to receiving kitchens. Bulky roots travel a longer corridor. Weigh a fuller vehicle against the time left for its return. Fit 79 offers around 9 depot shifts. The sequential dispatcher moves 289 kg in 436 driving minutes.",
+    "preview": "thumbs/slot-f207.svg",
+    "effort": {
+      "minutes": 62,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 9 depots and 79 offers."
+    },
+    "needs": [
+      "Deliver at least 353 kg across 18 or more orders.",
+      "Return at least 9 volunteers home within 405 driving minutes in total.",
+      "Pool at least 14 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

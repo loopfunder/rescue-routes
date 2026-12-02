@@ -11,7 +11,7 @@ import { travel } from '../../src/routing.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const validId = (id) =>
-  typeof id === 'string' && /^f(?:00[1-9]|0[12][0-9]|03[0-3])$/.test(id) && id.length === 4;
+  typeof id === 'string' && /^f(?:00[1-9]|0[12][0-9]|03[0-3]|10[1-9]|1[1-9][0-9]|2[0-9]{2}|300)$/.test(id) && id.length === 4;
 const fail = (reason) => {
   throw new Error(reason);
 };
@@ -45,7 +45,7 @@ const plain = (str, max) =>
   str.trim() === str;
 export function evaluate(piece, city, returnHome = true) {
   fields(piece, ['id', 'title', 'notes', 'instance', 'routes'], 'schedule');
-  if (!validId(piece.id)) fail('use a slot id f001 through f033');
+  if (!validId(piece.id)) fail('use a registered slot id');
   if (!plain(piece.title, 60) || !plain(piece.notes, 280))
     fail('use a plain title (1 to 60 characters) and notes (1 to 280)');
   if (piece.instance !== city.id) fail('instance must be ' + city.id);
@@ -430,7 +430,8 @@ export function checkAgainstBase({
   const seedIds = readSeedIds(join(ROOT, 'desk/kit.json'));
   const byInstance = new Map([[city.id, [{ ...result, id: itemId, pct: spec.min_distance_pct }]]]);
   // Fixed slot set bounds all peer reads, including in a fully occupied book.
-  for (let i = 1; i <= 33; i++) {
+  for (let i = 1; i <= 300; i++) {
+    if (i > 33 && i < 101) continue;
     const id = 'f' + String(i).padStart(3, '0');
     if (id === skipId) continue;
     let bytes;
@@ -512,7 +513,7 @@ function main() {
     } else {
       if (positionals.length !== 1) {
         console.log(
-          'usage: node tools/desk-check/schedule.mjs <schedule.json> [--id f004] [--existing schedules] [--specs desk/items]',
+          'usage: node tools/desk-check/schedule.mjs <schedule.json> [--id f005] [--existing schedules] [--specs desk/items]',
         );
         return 2;
       }

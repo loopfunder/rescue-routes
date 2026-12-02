@@ -5,7 +5,7 @@
   "licence": "Apache-2.0 (code), CC-BY-4.0 (schedules), CC0-1.0 (instances)",
   "slots": [
     {
-      "pattern": "^schedules/(?<item>f(?:00[1-9]|0[12][0-9]|03[0-3]))\\.json$",
+      "pattern": "^schedules/(?<item>f(?:00[1-9]|0[12][0-9]|03[0-3]|10[1-9]|1[1-9][0-9]|2[0-9]{2}|300))\\.json$",
       "item_id": "{item}",
       "max_bytes": 65536,
       "description": "One volunteer schedule. See docs/FORMAT.md."

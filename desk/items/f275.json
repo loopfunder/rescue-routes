@@ -1,0 +1,39 @@
+{
+  "item_id": "f275",
+  "title": "Slate Lunch arcade",
+  "brief": "Route prepared lunches from Slate collection counters to receiving kitchens. Lunch trays arrive in later waves. Compare waiting at a counter with leaving for an early delivery. Fit 80 offers around 10 depot shifts. The sequential dispatcher moves 240 kg in 412 driving minutes. Deliver at least 293 kg across 24 or more orders. Return at least 9 volunteers home within 383 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 293 kg across 24 or more orders. Return at least 9 volunteers home within 383 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f275.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "slate-lunch-arcade",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 293,
+    "min_orders": 24,
+    "max_drive_min": 383,
+    "min_volunteers": 9,
+    "min_pooled": 15,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route prepared lunches from Slate collection counters to receiving kitchens. Lunch trays arrive in later waves. Compare waiting at a counter with leaving for an early delivery. Fit 80 offers around 10 depot shifts. The sequential dispatcher moves 240 kg in 412 driving minutes.",
+    "preview": "thumbs/slot-f275.svg",
+    "effort": {
+      "minutes": 64,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 10 depots and 80 offers."
+    },
+    "needs": [
+      "Deliver at least 293 kg across 24 or more orders.",
+      "Return at least 9 volunteers home within 383 driving minutes in total.",
+      "Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

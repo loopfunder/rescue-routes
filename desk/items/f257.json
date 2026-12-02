@@ -1,0 +1,39 @@
+{
+  "item_id": "f257",
+  "title": "Oak Garden allotments",
+  "brief": "Route root vegetables from Oak collection counters to receiving kitchens. Bulky roots travel a longer corridor. Weigh a fuller vehicle against the time left for its return. Fit 24 offers around 4 depot shifts. The sequential dispatcher moves 150 kg in 202 driving minutes. Deliver at least 159 kg across 8 or more orders. Return at least 3 volunteers home within 199 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 159 kg across 8 or more orders. Return at least 3 volunteers home within 199 driving minutes in total. Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f257.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "oak-garden-allotments",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 159,
+    "min_orders": 8,
+    "max_drive_min": 199,
+    "min_volunteers": 3,
+    "min_pooled": 3,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route root vegetables from Oak collection counters to receiving kitchens. Bulky roots travel a longer corridor. Weigh a fuller vehicle against the time left for its return. Fit 24 offers around 4 depot shifts. The sequential dispatcher moves 150 kg in 202 driving minutes.",
+    "preview": "thumbs/slot-f257.svg",
+    "effort": {
+      "minutes": 16,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 4 depots and 24 offers."
+    },
+    "needs": [
+      "Deliver at least 159 kg across 8 or more orders.",
+      "Return at least 3 volunteers home within 199 driving minutes in total.",
+      "Pool at least 3 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

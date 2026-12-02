@@ -1,0 +1,39 @@
+{
+  "item_id": "f114",
+  "title": "Birch Quayside sheds",
+  "brief": "Route dockside greens from Birch collection counters to receiving kitchens. The sheds sit well back from the kitchens. Pool loads to limit repeated crossings. Fit 59 offers around 7 depot shifts. The sequential dispatcher moves 173 kg in 392 driving minutes. Deliver at least 212 kg across 16 or more orders. Return at least 7 volunteers home within 364 driving minutes in total. Pool at least 11 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 212 kg across 16 or more orders. Return at least 7 volunteers home within 364 driving minutes in total. Pool at least 11 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f114.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "birch-quayside-sheds",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 212,
+    "min_orders": 16,
+    "max_drive_min": 364,
+    "min_volunteers": 7,
+    "min_pooled": 11,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route dockside greens from Birch collection counters to receiving kitchens. The sheds sit well back from the kitchens. Pool loads to limit repeated crossings. Fit 59 offers around 7 depot shifts. The sequential dispatcher moves 173 kg in 392 driving minutes.",
+    "preview": "thumbs/slot-f114.svg",
+    "effort": {
+      "minutes": 56,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 7 depots and 59 offers."
+    },
+    "needs": [
+      "Deliver at least 212 kg across 16 or more orders.",
+      "Return at least 7 volunteers home within 364 driving minutes in total.",
+      "Pool at least 11 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

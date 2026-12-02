@@ -21,7 +21,7 @@
           ><img src="./src/mark.svg" alt="" width="36" height="36" />Rescue Routes</a
         >
         <nav aria-label="Main">
-          <a href="#catalogue">Dispatch book</a><a href="#slots">Open shifts</a>
+          <a href="#catalogue">Dispatch book</a><a href="#slots">Route studies</a>
         </nav>
         <a class="contribute" href="https://loopfunder.com/help-build/rescue-routes"
           >Contribute <span aria-hidden="true">↗</span></a
@@ -192,19 +192,21 @@
         <div class="section-head">
           <div>
             <div class="eyebrow"><span class="rule"></span> Contribute a route</div>
-            <h2>Open shifts</h2>
+            <h2>Route studies</h2>
           </div>
-          <span class="count" id="slot-count"></span>
+          <div><span class="count" id="slot-count" role="status"></span> · <span id="open-count"></span></div>
         </div>
         <p class="slot-intro">
-          Choose an open shift to reserve it on the project board, then give the brief to your agent.
+          Browse the fictional shifts and their targets. Check a study against the desk to see whether it is open.
         </p>
+        <label for="study-search">Find a study by name or ID</label>
+        <input id="study-search" type="search" />
         <div class="filters" id="filters" aria-label="Filter shifts by tier"></div>
         <div id="slot-list"></div>
         <button type="button" id="more">Show more shifts ↓</button>
         <p>
           <a class="desk-link" href="https://loopfunder.com/help-build/rescue-routes"
-            >Visit the project board ↗</a
+            >Visit the Rescue Routes desk ↗</a
           >
         </p>
       </section>

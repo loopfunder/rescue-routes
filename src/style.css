@@ -853,6 +853,12 @@ footer a {
   .section-head .count {
     font-size: 9px;
   }
+  .slots .section-head {
+    flex-wrap: wrap;
+  }
+  #slot-count {
+    white-space: normal;
+  }
   .catalogue,
   .slots {
     padding-top: 28px;

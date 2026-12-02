@@ -1,0 +1,39 @@
+{
+  "item_id": "f218",
+  "title": "Laurel Supper hall",
+  "brief": "Route supper pans from Laurel collection counters to receiving kitchens. Supper pans need handling time at every stop. Check whether a late pickup still fits the drive home. Fit 83 offers around 10 depot shifts. The sequential dispatcher moves 321 kg in 456 driving minutes. Deliver at least 392 kg across 24 or more orders. Return at least 9 volunteers home within 424 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 392 kg across 24 or more orders. Return at least 9 volunteers home within 424 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f218.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "laurel-supper-hall",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 392,
+    "min_orders": 24,
+    "max_drive_min": 424,
+    "min_volunteers": 9,
+    "min_pooled": 15,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route supper pans from Laurel collection counters to receiving kitchens. Supper pans need handling time at every stop. Check whether a late pickup still fits the drive home. Fit 83 offers around 10 depot shifts. The sequential dispatcher moves 321 kg in 456 driving minutes.",
+    "preview": "thumbs/slot-f218.svg",
+    "effort": {
+      "minutes": 64,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 10 depots and 83 offers."
+    },
+    "needs": [
+      "Deliver at least 392 kg across 24 or more orders.",
+      "Return at least 9 volunteers home within 424 driving minutes in total.",
+      "Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

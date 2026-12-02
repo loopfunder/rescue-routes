@@ -1,0 +1,39 @@
+{
+  "item_id": "f282",
+  "title": "Spruce Breakfast exchange",
+  "brief": "Route breakfast trays from Spruce collection counters to receiving kitchens. Tray handoffs take time at both ends. Compare one larger load with two short rounds. Fit 37 offers around 5 depot shifts. The sequential dispatcher moves 135 kg in 216 driving minutes. Deliver at least 153 kg across 14 or more orders. Return at least 4 volunteers home within 207 driving minutes in total. Pool at least 5 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 153 kg across 14 or more orders. Return at least 4 volunteers home within 207 driving minutes in total. Pool at least 5 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f282.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "spruce-breakfast-exchange",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 153,
+    "min_orders": 14,
+    "max_drive_min": 207,
+    "min_volunteers": 4,
+    "min_pooled": 5,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Route breakfast trays from Spruce collection counters to receiving kitchens. Tray handoffs take time at both ends. Compare one larger load with two short rounds. Fit 37 offers around 5 depot shifts. The sequential dispatcher moves 135 kg in 216 driving minutes.",
+    "preview": "thumbs/slot-f282.svg",
+    "effort": {
+      "minutes": 32,
+      "model": "standard",
+      "why": "Compare alternative pickup orders and remove long empty returns across 5 depots and 37 offers."
+    },
+    "needs": [
+      "Deliver at least 153 kg across 14 or more orders.",
+      "Return at least 4 volunteers home within 207 driving minutes in total.",
+      "Pool at least 5 pickups and leave 3 minutes of transit slack on every delivery.",
+      "Change at least 18% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

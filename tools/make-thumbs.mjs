@@ -24,6 +24,22 @@ export function thumbnail(city, item, piece) {
       }
       art += '<path stroke="' + r.ink + '" stroke-width="2" fill="none" d="' + path + '"/>';
     }
+  } else if (Number(item.item_id.slice(1)) >= 101) {
+    // An unfilled study shows demand between collection and receiving sites.
+    // Each straight line names a requested pair, independent of any itinerary.
+    const pairs = new Map();
+    for (const order of city.orders) {
+      const key = order.pickup_loc + '-' + order.dropoff_loc;
+      pairs.set(key, (pairs.get(key) ?? 0) + 1);
+    }
+    for (const [key, count] of pairs) {
+      const [from, to] = key.split('-').map(Number);
+      const [x1, y1] = ids.get(from);
+      const [x2, y2] = ids.get(to);
+      art += '<path data-pair="' + key + '" data-orders="' + count +
+        '" fill="none" stroke="#62837d" stroke-width="' + Math.min(3, 0.6 + count * 0.4) +
+        '" d="M' + x1 + ',' + y1 + 'L' + x2 + ',' + y2 + '"/>';
+    }
   } else {
     const tier = ['starter', 'standard', 'showcase'].indexOf(item.detail.tier);
     for (const v of city.volunteers) {

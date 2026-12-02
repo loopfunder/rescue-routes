@@ -1,0 +1,39 @@
+{
+  "item_id": "f277",
+  "title": "Slate Garden allotments",
+  "brief": "Route root vegetables from Slate collection counters to receiving kitchens. Bulky roots travel a longer corridor. Weigh a fuller vehicle against the time left for its return. Fit 45 offers around 6 depot shifts. The sequential dispatcher moves 232 kg in 322 driving minutes. Deliver at least 263 kg across 14 or more orders. Return at least 5 volunteers home within 309 driving minutes in total. Pool at least 6 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 263 kg across 14 or more orders. Return at least 5 volunteers home within 309 driving minutes in total. Pool at least 6 pickups and leave 3 minutes of transit slack on every delivery. Change at least 18% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f277.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "slate-garden-allotments",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 263,
+    "min_orders": 14,
+    "max_drive_min": 309,
+    "min_volunteers": 5,
+    "min_pooled": 6,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Route root vegetables from Slate collection counters to receiving kitchens. Bulky roots travel a longer corridor. Weigh a fuller vehicle against the time left for its return. Fit 45 offers around 6 depot shifts. The sequential dispatcher moves 232 kg in 322 driving minutes.",
+    "preview": "thumbs/slot-f277.svg",
+    "effort": {
+      "minutes": 34,
+      "model": "standard",
+      "why": "Compare alternative pickup orders and remove long empty returns across 6 depots and 45 offers."
+    },
+    "needs": [
+      "Deliver at least 263 kg across 14 or more orders.",
+      "Return at least 5 volunteers home within 309 driving minutes in total.",
+      "Pool at least 6 pickups and leave 3 minutes of transit slack on every delivery.",
+      "Change at least 18% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

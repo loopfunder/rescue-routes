@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { makeInstance, scenarios } from '../make-instances.mjs';
+import { study } from '../studies.mjs';
 import { greedy } from '../greedy.mjs';
 import { evaluate } from './schedule.mjs';
 
@@ -33,7 +34,7 @@ export function buildAllItems() {
     );
     return { city, stats };
   });
-  return Array.from({ length: 33 }, (_, i) => {
+  const originals = Array.from({ length: 33 }, (_, i) => {
     const seed = i < 3,
       ix = seed ? [0, 2, 4][i] : (i - 3) % 10,
       t = seed ? [0, 1, 2][i] : Math.floor((i - 3) / 10);
@@ -101,7 +102,13 @@ export function buildAllItems() {
       },
     };
   });
+  return originals.concat(Array.from({length:200}, (_,i) => study(i).item));
 }
-if (import.meta.main)
+if (import.meta.main) {
+  for (let i=0;i<200;i++) {
+    const { city } = study(i);
+    writeFileSync('instances/'+city.id+'.json', JSON.stringify(city,null,2)+'\n');
+  }
   for (const item of buildAllItems())
     writeFileSync('desk/items/' + item.item_id + '.json', JSON.stringify(item, null, 2) + '\n');
+}

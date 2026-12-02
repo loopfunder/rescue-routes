@@ -4,7 +4,7 @@ A single light donation can make a legal round trip. Even a full fleet can waste
 
 Every item has a weight floor, order floor, required fleet participation, number of pooled pickups, driving ceiling, minimum transit slack and minimum distance from existing routes. A pooled pickup is a pickup made while a different order is on board. Slack is measured for each individual order. A single late or overloaded stop rejects the whole plan.
 
-| Tier | Open slots | Points | Weight floor | Driving ceiling | Active volunteers | Pooled pickups | Slack per order | Each distance |
+| Tier | Original commissions | Points | Weight floor | Driving ceiling | Active volunteers | Pooled pickups | Slack per order | Each distance |
 | --- | ---: | ---: | --- | --- | --- | --- | ---: | ---: |
 | Starter | 10 | 1 | 104% of greedy kg | 108% of greedy driving | 35% of fleet | half the fleet size | 0 min | 12% |
 | Standard | 10 | 3 | 110% of greedy kg | 95% of greedy driving | 60% of fleet | fleet size | 3 min | 18% |
@@ -14,7 +14,9 @@ Round the percentages and fleet counts up. Minimum orders are the weight floor d
 
 Choose one complete statement from the [format guide](FORMAT.md). On the bakery seed, `Pool order o011 with o016 on volunteer v01.` resolves because o016 is already aboard. The detail page names both orders and gives the resulting 37 kg load. Reversing the IDs fails. Adding an explanation of the driver's motive also fails, even if the pickup itself happened.
 
-## The pinned numbers
+## The founding edition
+
+This table preserves the original contracts. The f004 pilot is retired. The desk confirms current availability.
 
 | Slot | Shift | Tier | Min kg | Min orders | Max drive min | Min volunteers | Min pooled | Min slack | Distance |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -58,4 +60,10 @@ The first three rows are the original published examples. Their weight floors we
 
 The reference dispatcher at Morning Bakery rescues 230 kg in 286 driving minutes. It works one order at a time, so its pooled pickup count is zero. The starter needs 240 kg and three pooled pickups. Simply changing the arrival times cannot fix either shortfall.
 
-Build a schedule at your assigned path and run `node tools/desk-check/local.mjs schedules/f004.json` with your ID. The first rejection identifies the violated bound. Verify the clock and return-home feasibility before optimizing total weight.
+Build a schedule at your assigned path and run `node tools/desk-check/local.mjs schedules/f005.json` with your ID. The first rejection identifies the violated bound. Verify the clock and return-home feasibility before optimizing total weight.
+
+## Additional city studies
+
+Each of f101–f300 commissions a schedule for a different fictional city shift. Ten kinds of food collection have different release waves, vehicle loads, street layouts and transit limits. Each brief names the sequential dispatcher’s result and includes the exact closed-tour targets. Every starter requires at least 106% of the reference weight within 99% of its drive, standard requires 113% within 96%, and showcase requires 122% within 93%. Weight floors round up and driving ceilings round down. Read the item for the simultaneous order, fleet, pooling, slack and route-distance requirements.
+
+The planning minutes estimate time to construct, compare and replay a feasible dispatch. The estimate increases with fleet size, order count and tier. Solver speed and contributor experience vary. The judge verifies the submitted integer schedule and thresholds. It does not certify a global optimum or model real deliveries.

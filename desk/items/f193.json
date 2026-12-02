@@ -1,0 +1,39 @@
+{
+  "item_id": "f193",
+  "title": "Hazel Orchard steps",
+  "brief": "Route fruit cases from Hazel collection counters to receiving kitchens. Heavy fruit cases fill a vehicle quickly. Pair by total weight before choosing a pantry circuit. Fit 85 offers around 10 depot shifts. The sequential dispatcher moves 316 kg in 490 driving minutes. Deliver at least 386 kg across 21 or more orders. Return at least 9 volunteers home within 455 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 386 kg across 21 or more orders. Return at least 9 volunteers home within 455 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f193.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "hazel-orchard-steps",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 386,
+    "min_orders": 21,
+    "max_drive_min": 455,
+    "min_volunteers": 9,
+    "min_pooled": 15,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route fruit cases from Hazel collection counters to receiving kitchens. Heavy fruit cases fill a vehicle quickly. Pair by total weight before choosing a pantry circuit. Fit 85 offers around 10 depot shifts. The sequential dispatcher moves 316 kg in 490 driving minutes.",
+    "preview": "thumbs/slot-f193.svg",
+    "effort": {
+      "minutes": 65,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 10 depots and 85 offers."
+    },
+    "needs": [
+      "Deliver at least 386 kg across 21 or more orders.",
+      "Return at least 9 volunteers home within 455 driving minutes in total.",
+      "Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

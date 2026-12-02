@@ -1,0 +1,39 @@
+{
+  "item_id": "f238",
+  "title": "Maple Supper hall",
+  "brief": "Route supper pans from Maple collection counters to receiving kitchens. Supper pans need handling time at every stop. Check whether a late pickup still fits the drive home. Fit 41 offers around 6 depot shifts. The sequential dispatcher moves 210 kg in 294 driving minutes. Deliver at least 223 kg across 14 or more orders. Return at least 4 volunteers home within 291 driving minutes in total. Pool at least 5 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 223 kg across 14 or more orders. Return at least 4 volunteers home within 291 driving minutes in total. Pool at least 5 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f238.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "maple-supper-hall",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 223,
+    "min_orders": 14,
+    "max_drive_min": 291,
+    "min_volunteers": 4,
+    "min_pooled": 5,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route supper pans from Maple collection counters to receiving kitchens. Supper pans need handling time at every stop. Check whether a late pickup still fits the drive home. Fit 41 offers around 6 depot shifts. The sequential dispatcher moves 210 kg in 294 driving minutes.",
+    "preview": "thumbs/slot-f238.svg",
+    "effort": {
+      "minutes": 22,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 6 depots and 41 offers."
+    },
+    "needs": [
+      "Deliver at least 223 kg across 14 or more orders.",
+      "Return at least 4 volunteers home within 291 driving minutes in total.",
+      "Pool at least 5 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

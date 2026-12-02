@@ -1,0 +1,926 @@
+{
+  "id": "aspen-garden-allotments",
+  "title": "Aspen Garden allotments",
+  "commodity": "Root vegetables",
+  "description": "Route root vegetables from Aspen collection counters to receiving kitchens.",
+  "locations": [
+    {
+      "x": 2,
+      "y": 2,
+      "kind": "home",
+      "name": "Aspen Depot 1"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "kind": "donor",
+      "name": "Aspen Counter 1"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "kind": "donor",
+      "name": "Aspen Hall 1"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "kind": "donor",
+      "name": "Aspen Yard 1"
+    },
+    {
+      "x": 4,
+      "y": 14,
+      "kind": "pantry",
+      "name": "Aspen Kitchen 1"
+    },
+    {
+      "x": 7,
+      "y": 15,
+      "kind": "pantry",
+      "name": "Aspen Pantry 1"
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "kind": "pantry",
+      "name": "Aspen Table 1"
+    },
+    {
+      "x": 28,
+      "y": 2,
+      "kind": "home",
+      "name": "Aspen Depot 2"
+    },
+    {
+      "x": 29,
+      "y": 3,
+      "kind": "donor",
+      "name": "Aspen Counter 2"
+    },
+    {
+      "x": 33,
+      "y": 5,
+      "kind": "donor",
+      "name": "Aspen Hall 2"
+    },
+    {
+      "x": 32,
+      "y": 7,
+      "kind": "donor",
+      "name": "Aspen Yard 2"
+    },
+    {
+      "x": 39,
+      "y": 4,
+      "kind": "pantry",
+      "name": "Aspen Kitchen 2"
+    },
+    {
+      "x": 38,
+      "y": 7,
+      "kind": "pantry",
+      "name": "Aspen Pantry 2"
+    },
+    {
+      "x": 37,
+      "y": 10,
+      "kind": "pantry",
+      "name": "Aspen Table 2"
+    },
+    {
+      "x": 54,
+      "y": 2,
+      "kind": "home",
+      "name": "Aspen Depot 3"
+    },
+    {
+      "x": 55,
+      "y": 5,
+      "kind": "donor",
+      "name": "Aspen Counter 3"
+    },
+    {
+      "x": 57,
+      "y": 4,
+      "kind": "donor",
+      "name": "Aspen Hall 3"
+    },
+    {
+      "x": 59,
+      "y": 4,
+      "kind": "donor",
+      "name": "Aspen Yard 3"
+    },
+    {
+      "x": 56,
+      "y": 14,
+      "kind": "pantry",
+      "name": "Aspen Kitchen 3"
+    },
+    {
+      "x": 59,
+      "y": 16,
+      "kind": "pantry",
+      "name": "Aspen Pantry 3"
+    },
+    {
+      "x": 63,
+      "y": 11,
+      "kind": "pantry",
+      "name": "Aspen Table 3"
+    },
+    {
+      "x": 80,
+      "y": 2,
+      "kind": "home",
+      "name": "Aspen Depot 4"
+    },
+    {
+      "x": 82,
+      "y": 3,
+      "kind": "donor",
+      "name": "Aspen Counter 4"
+    },
+    {
+      "x": 83,
+      "y": 5,
+      "kind": "donor",
+      "name": "Aspen Hall 4"
+    },
+    {
+      "x": 84,
+      "y": 7,
+      "kind": "donor",
+      "name": "Aspen Yard 4"
+    },
+    {
+      "x": 90,
+      "y": 4,
+      "kind": "pantry",
+      "name": "Aspen Kitchen 4"
+    },
+    {
+      "x": 90,
+      "y": 7,
+      "kind": "pantry",
+      "name": "Aspen Pantry 4"
+    },
+    {
+      "x": 91,
+      "y": 9,
+      "kind": "pantry",
+      "name": "Aspen Table 4"
+    },
+    {
+      "x": 2,
+      "y": 28,
+      "kind": "home",
+      "name": "Aspen Depot 5"
+    },
+    {
+      "x": 3,
+      "y": 29,
+      "kind": "donor",
+      "name": "Aspen Counter 5"
+    },
+    {
+      "x": 5,
+      "y": 31,
+      "kind": "donor",
+      "name": "Aspen Hall 5"
+    },
+    {
+      "x": 7,
+      "y": 32,
+      "kind": "donor",
+      "name": "Aspen Yard 5"
+    },
+    {
+      "x": 4,
+      "y": 39,
+      "kind": "pantry",
+      "name": "Aspen Kitchen 5"
+    },
+    {
+      "x": 7,
+      "y": 41,
+      "kind": "pantry",
+      "name": "Aspen Pantry 5"
+    },
+    {
+      "x": 10,
+      "y": 39,
+      "kind": "pantry",
+      "name": "Aspen Table 5"
+    },
+    {
+      "x": 28,
+      "y": 28,
+      "kind": "home",
+      "name": "Aspen Depot 6"
+    },
+    {
+      "x": 29,
+      "y": 29,
+      "kind": "donor",
+      "name": "Aspen Counter 6"
+    },
+    {
+      "x": 31,
+      "y": 30,
+      "kind": "donor",
+      "name": "Aspen Hall 6"
+    },
+    {
+      "x": 33,
+      "y": 29,
+      "kind": "donor",
+      "name": "Aspen Yard 6"
+    },
+    {
+      "x": 30,
+      "y": 40,
+      "kind": "pantry",
+      "name": "Aspen Kitchen 6"
+    },
+    {
+      "x": 33,
+      "y": 39,
+      "kind": "pantry",
+      "name": "Aspen Pantry 6"
+    },
+    {
+      "x": 35,
+      "y": 36,
+      "kind": "pantry",
+      "name": "Aspen Table 6"
+    }
+  ],
+  "volunteers": [
+    {
+      "id": "v01",
+      "home_loc": 0,
+      "capacity_kg": 54,
+      "shift_window": [
+        731,
+        809
+      ]
+    },
+    {
+      "id": "v02",
+      "home_loc": 7,
+      "capacity_kg": 52,
+      "shift_window": [
+        743,
+        810
+      ]
+    },
+    {
+      "id": "v03",
+      "home_loc": 14,
+      "capacity_kg": 58,
+      "shift_window": [
+        748,
+        820
+      ]
+    },
+    {
+      "id": "v04",
+      "home_loc": 21,
+      "capacity_kg": 55,
+      "shift_window": [
+        745,
+        816
+      ]
+    },
+    {
+      "id": "v05",
+      "home_loc": 28,
+      "capacity_kg": 52,
+      "shift_window": [
+        740,
+        815
+      ]
+    },
+    {
+      "id": "v06",
+      "home_loc": 35,
+      "capacity_kg": 56,
+      "shift_window": [
+        735,
+        807
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "o001",
+      "pickup_loc": 1,
+      "dropoff_loc": 4,
+      "weight_kg": 17,
+      "pickup_window": [
+        735,
+        772
+      ],
+      "dropoff_window": [
+        740,
+        804
+      ],
+      "service_min": 3,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o002",
+      "pickup_loc": 2,
+      "dropoff_loc": 6,
+      "weight_kg": 20,
+      "pickup_window": [
+        732,
+        776
+      ],
+      "dropoff_window": [
+        737,
+        801
+      ],
+      "service_min": 2,
+      "max_transit_min": 52
+    },
+    {
+      "id": "o003",
+      "pickup_loc": 2,
+      "dropoff_loc": 5,
+      "weight_kg": 15,
+      "pickup_window": [
+        735,
+        772
+      ],
+      "dropoff_window": [
+        743,
+        802
+      ],
+      "service_min": 2,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o004",
+      "pickup_loc": 2,
+      "dropoff_loc": 6,
+      "weight_kg": 16,
+      "pickup_window": [
+        737,
+        775
+      ],
+      "dropoff_window": [
+        745,
+        801
+      ],
+      "service_min": 2,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o005",
+      "pickup_loc": 1,
+      "dropoff_loc": 6,
+      "weight_kg": 19,
+      "pickup_window": [
+        735,
+        764
+      ],
+      "dropoff_window": [
+        744,
+        806
+      ],
+      "service_min": 2,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o006",
+      "pickup_loc": 10,
+      "dropoff_loc": 13,
+      "weight_kg": 14,
+      "pickup_window": [
+        747,
+        782
+      ],
+      "dropoff_window": [
+        758,
+        807
+      ],
+      "service_min": 3,
+      "max_transit_min": 54
+    },
+    {
+      "id": "o007",
+      "pickup_loc": 9,
+      "dropoff_loc": 12,
+      "weight_kg": 20,
+      "pickup_window": [
+        744,
+        779
+      ],
+      "dropoff_window": [
+        753,
+        801
+      ],
+      "service_min": 3,
+      "max_transit_min": 56
+    },
+    {
+      "id": "o008",
+      "pickup_loc": 10,
+      "dropoff_loc": 11,
+      "weight_kg": 14,
+      "pickup_window": [
+        748,
+        789
+      ],
+      "dropoff_window": [
+        759,
+        803
+      ],
+      "service_min": 3,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o009",
+      "pickup_loc": 10,
+      "dropoff_loc": 13,
+      "weight_kg": 19,
+      "pickup_window": [
+        746,
+        783
+      ],
+      "dropoff_window": [
+        754,
+        804
+      ],
+      "service_min": 2,
+      "max_transit_min": 52
+    },
+    {
+      "id": "o010",
+      "pickup_loc": 9,
+      "dropoff_loc": 13,
+      "weight_kg": 18,
+      "pickup_window": [
+        747,
+        784
+      ],
+      "dropoff_window": [
+        758,
+        803
+      ],
+      "service_min": 3,
+      "max_transit_min": 52
+    },
+    {
+      "id": "o011",
+      "pickup_loc": 9,
+      "dropoff_loc": 13,
+      "weight_kg": 22,
+      "pickup_window": [
+        745,
+        787
+      ],
+      "dropoff_window": [
+        753,
+        807
+      ],
+      "service_min": 2,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o012",
+      "pickup_loc": 10,
+      "dropoff_loc": 12,
+      "weight_kg": 18,
+      "pickup_window": [
+        749,
+        781
+      ],
+      "dropoff_window": [
+        759,
+        805
+      ],
+      "service_min": 3,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o013",
+      "pickup_loc": 10,
+      "dropoff_loc": 12,
+      "weight_kg": 19,
+      "pickup_window": [
+        750,
+        779
+      ],
+      "dropoff_window": [
+        759,
+        801
+      ],
+      "service_min": 3,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o014",
+      "pickup_loc": 15,
+      "dropoff_loc": 18,
+      "weight_kg": 18,
+      "pickup_window": [
+        750,
+        794
+      ],
+      "dropoff_window": [
+        759,
+        812
+      ],
+      "service_min": 2,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o015",
+      "pickup_loc": 17,
+      "dropoff_loc": 19,
+      "weight_kg": 17,
+      "pickup_window": [
+        750,
+        792
+      ],
+      "dropoff_window": [
+        755,
+        812
+      ],
+      "service_min": 2,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o016",
+      "pickup_loc": 15,
+      "dropoff_loc": 18,
+      "weight_kg": 15,
+      "pickup_window": [
+        753,
+        792
+      ],
+      "dropoff_window": [
+        760,
+        813
+      ],
+      "service_min": 3,
+      "max_transit_min": 56
+    },
+    {
+      "id": "o017",
+      "pickup_loc": 15,
+      "dropoff_loc": 19,
+      "weight_kg": 15,
+      "pickup_window": [
+        753,
+        785
+      ],
+      "dropoff_window": [
+        765,
+        815
+      ],
+      "service_min": 3,
+      "max_transit_min": 56
+    },
+    {
+      "id": "o018",
+      "pickup_loc": 17,
+      "dropoff_loc": 18,
+      "weight_kg": 19,
+      "pickup_window": [
+        755,
+        795
+      ],
+      "dropoff_window": [
+        767,
+        815
+      ],
+      "service_min": 2,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o019",
+      "pickup_loc": 17,
+      "dropoff_loc": 18,
+      "weight_kg": 21,
+      "pickup_window": [
+        748,
+        790
+      ],
+      "dropoff_window": [
+        753,
+        816
+      ],
+      "service_min": 2,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o020",
+      "pickup_loc": 17,
+      "dropoff_loc": 18,
+      "weight_kg": 16,
+      "pickup_window": [
+        749,
+        783
+      ],
+      "dropoff_window": [
+        754,
+        815
+      ],
+      "service_min": 3,
+      "max_transit_min": 54
+    },
+    {
+      "id": "o021",
+      "pickup_loc": 24,
+      "dropoff_loc": 27,
+      "weight_kg": 19,
+      "pickup_window": [
+        747,
+        780
+      ],
+      "dropoff_window": [
+        756,
+        809
+      ],
+      "service_min": 2,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o022",
+      "pickup_loc": 22,
+      "dropoff_loc": 26,
+      "weight_kg": 21,
+      "pickup_window": [
+        748,
+        789
+      ],
+      "dropoff_window": [
+        761,
+        806
+      ],
+      "service_min": 3,
+      "max_transit_min": 52
+    },
+    {
+      "id": "o023",
+      "pickup_loc": 23,
+      "dropoff_loc": 27,
+      "weight_kg": 18,
+      "pickup_window": [
+        751,
+        787
+      ],
+      "dropoff_window": [
+        762,
+        809
+      ],
+      "service_min": 2,
+      "max_transit_min": 52
+    },
+    {
+      "id": "o024",
+      "pickup_loc": 22,
+      "dropoff_loc": 27,
+      "weight_kg": 14,
+      "pickup_window": [
+        752,
+        781
+      ],
+      "dropoff_window": [
+        765,
+        810
+      ],
+      "service_min": 3,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o025",
+      "pickup_loc": 22,
+      "dropoff_loc": 26,
+      "weight_kg": 18,
+      "pickup_window": [
+        750,
+        794
+      ],
+      "dropoff_window": [
+        758,
+        808
+      ],
+      "service_min": 2,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o026",
+      "pickup_loc": 24,
+      "dropoff_loc": 27,
+      "weight_kg": 15,
+      "pickup_window": [
+        746,
+        781
+      ],
+      "dropoff_window": [
+        758,
+        813
+      ],
+      "service_min": 2,
+      "max_transit_min": 54
+    },
+    {
+      "id": "o027",
+      "pickup_loc": 23,
+      "dropoff_loc": 27,
+      "weight_kg": 17,
+      "pickup_window": [
+        749,
+        778
+      ],
+      "dropoff_window": [
+        760,
+        811
+      ],
+      "service_min": 2,
+      "max_transit_min": 52
+    },
+    {
+      "id": "o028",
+      "pickup_loc": 31,
+      "dropoff_loc": 32,
+      "weight_kg": 20,
+      "pickup_window": [
+        744,
+        785
+      ],
+      "dropoff_window": [
+        751,
+        812
+      ],
+      "service_min": 2,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o029",
+      "pickup_loc": 31,
+      "dropoff_loc": 32,
+      "weight_kg": 15,
+      "pickup_window": [
+        746,
+        777
+      ],
+      "dropoff_window": [
+        756,
+        808
+      ],
+      "service_min": 3,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o030",
+      "pickup_loc": 30,
+      "dropoff_loc": 34,
+      "weight_kg": 21,
+      "pickup_window": [
+        747,
+        778
+      ],
+      "dropoff_window": [
+        757,
+        812
+      ],
+      "service_min": 2,
+      "max_transit_min": 54
+    },
+    {
+      "id": "o031",
+      "pickup_loc": 30,
+      "dropoff_loc": 34,
+      "weight_kg": 22,
+      "pickup_window": [
+        744,
+        773
+      ],
+      "dropoff_window": [
+        750,
+        807
+      ],
+      "service_min": 2,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o032",
+      "pickup_loc": 30,
+      "dropoff_loc": 32,
+      "weight_kg": 18,
+      "pickup_window": [
+        745,
+        778
+      ],
+      "dropoff_window": [
+        755,
+        805
+      ],
+      "service_min": 3,
+      "max_transit_min": 55
+    },
+    {
+      "id": "o033",
+      "pickup_loc": 30,
+      "dropoff_loc": 34,
+      "weight_kg": 19,
+      "pickup_window": [
+        743,
+        777
+      ],
+      "dropoff_window": [
+        750,
+        807
+      ],
+      "service_min": 2,
+      "max_transit_min": 57
+    },
+    {
+      "id": "o034",
+      "pickup_loc": 36,
+      "dropoff_loc": 40,
+      "weight_kg": 21,
+      "pickup_window": [
+        736,
+        774
+      ],
+      "dropoff_window": [
+        745,
+        797
+      ],
+      "service_min": 3,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o035",
+      "pickup_loc": 38,
+      "dropoff_loc": 39,
+      "weight_kg": 19,
+      "pickup_window": [
+        738,
+        773
+      ],
+      "dropoff_window": [
+        751,
+        798
+      ],
+      "service_min": 2,
+      "max_transit_min": 54
+    },
+    {
+      "id": "o036",
+      "pickup_loc": 38,
+      "dropoff_loc": 41,
+      "weight_kg": 21,
+      "pickup_window": [
+        737,
+        770
+      ],
+      "dropoff_window": [
+        748,
+        801
+      ],
+      "service_min": 2,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o037",
+      "pickup_loc": 36,
+      "dropoff_loc": 40,
+      "weight_kg": 22,
+      "pickup_window": [
+        739,
+        773
+      ],
+      "dropoff_window": [
+        751,
+        802
+      ],
+      "service_min": 2,
+      "max_transit_min": 53
+    },
+    {
+      "id": "o038",
+      "pickup_loc": 37,
+      "dropoff_loc": 41,
+      "weight_kg": 22,
+      "pickup_window": [
+        743,
+        783
+      ],
+      "dropoff_window": [
+        752,
+        797
+      ],
+      "service_min": 3,
+      "max_transit_min": 53
+    }
+  ]
+}

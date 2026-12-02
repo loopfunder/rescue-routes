@@ -1,4 +1,4 @@
-import { applyDeskView, currentBook, currentShift, mapPoint, pause, screenPoint } from './main.js';
+import { availabilityEpoch, startBoardRead, settleDeskFact, applyDeskView, currentBook, currentShift, mapPoint, pause, screenPoint } from './main.js';
 import { credit, mergeHistory, slotId, updateRetirements } from './exhibition-state.js';
 import { bookHistory } from './book-history.js';
 import { connectVisitors } from './visitors.js';
@@ -105,39 +105,52 @@ async function poll() {
   clearTimeout(timer);
   running?.abort();
   if (document.hidden) return;
+  const epoch = availabilityEpoch;
+  const order = startBoardRead();
   const controller = new AbortController();
   running = controller;
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
-  const [feed, board, index] = await Promise.all(
-    [desk('activity'), desk('board'), './schedules/index.json'].map((url) =>
-      get(url, signal).catch(() => null),
-    ),
-  );
-  await history;
-  if (controller.signal.aborted || document.hidden) return;
-  const activity = Array.isArray(feed?.events) && Array.isArray(feed.live) ? feed : null;
-  const validBoard =
-    board?.project?.slug === 'rescue-routes' && Array.isArray(board.items) ? board : null;
-  historyRows = mergeHistory(historyRows, activity?.events || []);
-  const retired = updateRetirements(records, activity?.events || []);
-  const accepted = new Set(
-    [...records].filter(([, row]) => row.kind === 'accepted').map(([id]) => id),
-  );
-  if (Array.isArray(index?.schedules) && Array.isArray(index.items)) source = index;
-  const live = (activity?.live || []).filter(
-    (r) =>
-      slotId.test(r?.item_id) &&
-      !retired.has(r.item_id) &&
-      ['claimed', 'submitted', 'checked', 'agreeing'].includes(r.state),
-  );
+  const current = () => !controller.signal.aborted && !document.hidden;
+  const read = url => get(url, signal).catch(() => null);
+  let activity, validBoard, index;
+  let retired, accepted, live;
+  function updateActivity() {
+    historyRows = mergeHistory(historyRows, activity?.events || []);
+    retired = updateRetirements(records, activity?.events || []);
+    accepted = new Set([...records].filter(([, row]) => row.kind === 'accepted').map(([id]) => id));
+    live = (activity?.live || []).filter(row =>
+      slotId.test(row?.item_id) && !retired.has(row.item_id) &&
+      ['claimed', 'submitted', 'checked', 'agreeing'].includes(row.state));
+    settleDeskFact(order, 'activity', activity && {live}, retired, accepted);
+    strip(activity, live, retired);
+  }
+  await Promise.all([
+    read(desk('activity')).then(feed => {
+      if (!current()) return;
+      activity = Array.isArray(feed?.events) && Array.isArray(feed.live) ? feed : null;
+      updateActivity();
+    }),
+    read(desk('board')).then(board => {
+      if (!current()) return;
+      validBoard = board?.project?.slug === 'rescue-routes' && Array.isArray(board.items) ? board : null;
+      settleDeskFact(order, 'board', validBoard);
+    }),
+    read('./schedules/index.json').then(data => {
+      if (!current()) return;
+      index = Array.isArray(data?.schedules) && Array.isArray(data.items) ? data : null;
+      settleDeskFact(order, 'index', index);
+      if (index) source = index;
+    }),
+    history,
+  ]);
+  if (!current()) return;
+  // Include historical retirements even when the first timeline arrived last.
+  updateActivity();
   if (source) {
     applyDeskView(source, {
-      board: validBoard,
-      live,
-      retired,
-      accepted,
-      available: Boolean(validBoard && activity),
-    });
+      board: validBoard, live, retired, accepted,
+      available: Boolean(index && validBoard && activity),
+    }, epoch, order);
     const ids = new Set(currentBook().schedules.map((s) => s.id));
     for (const card of $('cards').children) {
       if (previousIds && !previousIds.has(card.hash.slice(1))) card.classList.add('arrived');
@@ -145,7 +158,6 @@ async function poll() {
     previousIds = ids;
     redrawHistory();
   }
-  strip(activity, live, retired);
   delay = activity && validBoard ? 15000 : Math.min(120000, delay * 2);
   timer = setTimeout(poll, delay);
 }

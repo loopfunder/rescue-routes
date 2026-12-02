@@ -1,0 +1,39 @@
+{
+  "item_id": "f109",
+  "title": "Aspen Mill lane",
+  "brief": "Route grain sacks from Aspen collection counters to receiving kitchens. Grain sacks are heavy. Separate incompatible loads before comparing the empty return legs. Fit 68 offers around 8 depot shifts. The sequential dispatcher moves 348 kg in 396 driving minutes. Deliver at least 425 kg across 20 or more orders. Return at least 8 volunteers home within 368 driving minutes in total. Pool at least 12 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 425 kg across 20 or more orders. Return at least 8 volunteers home within 368 driving minutes in total. Pool at least 12 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f109.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "aspen-mill-lane",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 425,
+    "min_orders": 20,
+    "max_drive_min": 368,
+    "min_volunteers": 8,
+    "min_pooled": 12,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route grain sacks from Aspen collection counters to receiving kitchens. Grain sacks are heavy. Separate incompatible loads before comparing the empty return legs. Fit 68 offers around 8 depot shifts. The sequential dispatcher moves 348 kg in 396 driving minutes.",
+    "preview": "thumbs/slot-f109.svg",
+    "effort": {
+      "minutes": 59,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 8 depots and 68 offers."
+    },
+    "needs": [
+      "Deliver at least 425 kg across 20 or more orders.",
+      "Return at least 8 volunteers home within 368 driving minutes in total.",
+      "Pool at least 12 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

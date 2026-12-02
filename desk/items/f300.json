@@ -1,0 +1,39 @@
+{
+  "item_id": "f300",
+  "title": "Willow Closing market",
+  "brief": "Route mixed baskets from Willow collection counters to receiving kitchens. Stalls release baskets in waves. Try a later departure against a second collection loop. Fit 90 offers around 10 depot shifts. The sequential dispatcher moves 395 kg in 502 driving minutes. Deliver at least 482 kg across 30 or more orders. Return at least 9 volunteers home within 466 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 482 kg across 30 or more orders. Return at least 9 volunteers home within 466 driving minutes in total. Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f300.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "willow-closing-market",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 482,
+    "min_orders": 30,
+    "max_drive_min": 466,
+    "min_volunteers": 9,
+    "min_pooled": 15,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route mixed baskets from Willow collection counters to receiving kitchens. Stalls release baskets in waves. Try a later departure against a second collection loop. Fit 90 offers around 10 depot shifts. The sequential dispatcher moves 395 kg in 502 driving minutes.",
+    "preview": "thumbs/slot-f300.svg",
+    "effort": {
+      "minutes": 65,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 10 depots and 90 offers."
+    },
+    "needs": [
+      "Deliver at least 482 kg across 30 or more orders.",
+      "Return at least 9 volunteers home within 466 driving minutes in total.",
+      "Pool at least 15 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

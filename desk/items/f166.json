@@ -1,0 +1,39 @@
+{
+  "item_id": "f166",
+  "title": "Elm Dairy walk",
+  "brief": "Route chilled tubs from Elm collection counters to receiving kitchens. Chilled tubs have the shortest transit limits. Test pickup order against the first tub’s delivery clock. Fit 68 offers around 8 depot shifts. The sequential dispatcher moves 314 kg in 408 driving minutes. Deliver at least 384 kg across 25 or more orders. Return at least 8 volunteers home within 379 driving minutes in total. Pool at least 12 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 384 kg across 25 or more orders. Return at least 8 volunteers home within 379 driving minutes in total. Pool at least 12 pickups and leave 7 minutes of transit slack on every delivery. Change at least 24% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f166.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "elm-dairy-walk",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 384,
+    "min_orders": 25,
+    "max_drive_min": 379,
+    "min_volunteers": 8,
+    "min_pooled": 12,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Route chilled tubs from Elm collection counters to receiving kitchens. Chilled tubs have the shortest transit limits. Test pickup order against the first tub’s delivery clock. Fit 68 offers around 8 depot shifts. The sequential dispatcher moves 314 kg in 408 driving minutes.",
+    "preview": "thumbs/slot-f166.svg",
+    "effort": {
+      "minutes": 59,
+      "model": "heavy",
+      "why": "Search pooled stop permutations and balance weight against drive and cold-chain slack across 8 depots and 68 offers."
+    },
+    "needs": [
+      "Deliver at least 384 kg across 25 or more orders.",
+      "Return at least 8 volunteers home within 379 driving minutes in total.",
+      "Pool at least 12 pickups and leave 7 minutes of transit slack on every delivery.",
+      "Change at least 24% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}

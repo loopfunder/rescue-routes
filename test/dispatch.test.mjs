@@ -33,7 +33,7 @@ test('every assigned item has a tier, sizing notes and a visible preview', () =>
 });
 test('the dispatch book supplies an accessible map, clock and catalogue', () => {
   const html = readFileSync('index.html', 'utf8');
-  for (const word of ['<canvas', 'type="range"', 'Open shifts', 'Rescue Routes', '#catalogue'])
+  for (const word of ['<canvas', 'type="range"', 'Route studies', 'Rescue Routes', '#catalogue'])
     assert.ok(html.includes(word), 'missing ' + word);
 });
 

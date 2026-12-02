@@ -26,6 +26,7 @@ class Element {
   removeAttribute(name) { this.attributes.delete(name); if (name === 'href') delete this.href; }
   addEventListener() {}
   scrollIntoView() {}
+  focus() { document.activeElement = this; }
   getContext() {
     return new Proxy({ drawImage: () => this.draws++ }, {
       get: (ctx, key) => ctx[key] ?? (() => {}),
@@ -33,7 +34,7 @@ class Element {
   }
 }
 
-async function page(t, initial, stale = false) {
+async function page(t, initial, studies = [], returnState = null, stale = false) {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const ids = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m => [m[1], new Element()]));
   const get = id => ids.get(id);
@@ -47,12 +48,13 @@ async function page(t, initial, stale = false) {
   const slow = { ...good, id: 'f006', instance: 'later' };
   const schedules = [good, bad, slow];
   if (stale) schedules.push({...good,id:'f004'});
-  const book = { schedules, items: schedules.map(p => ({ item_id: p.id, detail: { tier: 'starter' } })) };
+  const book = { schedules, items: schedules.map(p => ({ item_id: p.id, detail: { tier: 'starter' } })).concat(studies) };
   let rejectFetch, nextFrame = 0;
   const frames = new Set();
   const listeners = {};
   const location = { hash: initial };
   const globals = {
+    history: { state: returnState, replaceState(state) { this.state = state; } },
     location, document: { getElementById: get, createElement: () => new Element(), addEventListener() {} },
     Option: Element, devicePixelRatio: 1, ResizeObserver: class { observe() {} },
     addEventListener: (name, fn) => { listeners[name] = fn; },
@@ -73,8 +75,8 @@ async function page(t, initial, stale = false) {
       else delete globalThis[name];
     });
   }
-  await import('../src/main.js?' + encodeURIComponent(t.name));
-  return { get, frames, failLoad: () => rejectFetch(Error('Shift unavailable')),
+  const viewer = await import('../src/main.js?' + encodeURIComponent(t.name));
+  return { viewer, get, frames, failLoad: () => rejectFetch(Error('Shift unavailable')),
     select: hash => { location.hash = hash; return listeners.hashchange(); } };
 }
 
@@ -139,8 +141,139 @@ test('an older failed shift load cannot clear the newer replay', async t => {
   assert.equal(get('download').href, './schedules/f001.json');
 });
 
+
+test('a numbered desk link opens its source study and puts keyboard focus on the matching heading', async t => {
+  const item = JSON.parse(readFileSync(new URL('../desk/items/f300.json', import.meta.url)));
+  const {get, select} = await page(t, '#f300', [item]);
+  assert.equal(get('study-search').value, 'f300');
+  assert.equal(get('slot-list').children.length, 1);
+  assert.equal(document.activeElement.textContent, item.title);
+  const group = get('slot-list').children[0].children[2];
+  assert.equal(group.children[1].hidden, true);
+  await select('#f001');
+  assert.equal(get('name').textContent, 'Market pair');
+});
+
+for (const control of ['availability', 'data']) {
+  test('Back restores the study ' + control + ' control with a fresh availability check', async t => {
+    const item = JSON.parse(readFileSync(new URL('../desk/items/f300.json', import.meta.url)));
+    const expanded = control === 'data';
+    const returnState = { other: 'preserved', rescueStudy: {
+      id: item.item_id, control, expanded, filter: item.detail.tier, shown: 16, query: 'f300',
+    } };
+    const {get} = await page(t, '', [item], returnState);
+    const row = get('slot-list').children[0];
+    const details = row.children[1].children[3];
+    const availability = row.children[2];
+    assert.equal(get('study-search').value, 'f300');
+    assert.equal(document.activeElement, expanded ? details.children.at(-1) : availability.children[0]);
+    assert.equal(details.open, expanded);
+    assert.equal(availability.children[1].hidden, true);
+    assert.equal(availability.children[1].href, undefined);
+    assert.deepEqual(history.state, returnState);
+    get('study-search').oninput();
+    assert.deepEqual(history.state, {other:'preserved'});
+  });
+}
+
+test('returning to a newly filled study focuses search without offering another reservation', async t => {
+  const {get} = await page(t, '', [], {rescueStudy:{
+    id:'f005', control:'availability', expanded:false, filter:'All', shown:4, query:'f005',
+  }});
+  assert.equal(get('slot-list').children.length, 0);
+  assert.equal(document.activeElement, get('study-search'));
+});
+
+test('Back from a replay to the empty fragment revokes an in-flight desk check', async t => {
+  const item = JSON.parse(readFileSync(new URL('../desk/items/f033.json', import.meta.url)));
+  const {get, select} = await page(t, '#f001', [item]);
+  const [button, link, message] = get('slot-list').children[0].children[2].children;
+  let signal;
+  const response = Promise.withResolvers();
+  Object.defineProperty(globalThis, 'fetch', {configurable:true, value: (_url, options) => {
+    signal = options.signal;
+    return response.promise;
+  }});
+  const pending = button.onclick();
+  assert.equal(message.textContent, 'Reading the desk…');
+  await select('');
+  response.resolve({ok:true, json:async () => ({})});
+  await pending;
+  assert.equal(signal.aborted, true);
+  assert.equal(message.textContent, 'Source study');
+  assert.equal(link.hidden, true);
+});
+
 test('an old published index cannot restore the retired pilot before the first desk read', async t => {
-  const {get} = await page(t,'#f004',true);
+  const {get} = await page(t,'#f004',[],null,true);
   assert.equal(get('cards').children.some(card=>card.hash==='#f004'),false);
   assert.equal(get('download').href,'./schedules/f001.json');
+});
+
+
+test('the catalogue applies a delayed open board without undoing a newer explicit refusal', async t => {
+  const item = JSON.parse(readFileSync(new URL('../desk/items/f033.json', import.meta.url)));
+  const {viewer, get} = await page(t, '', [item]);
+  const snapshot = {
+    board: {project:{slug:'rescue-routes',state:'open'}, items:[{...item,state:'open'}]},
+    live:[], accepted:new Set(), retired:new Set(['f004']), available:true,
+  };
+  const sequence = viewer.startBoardRead();
+  const row = get('slot-list').children[0];
+  const group = row.children[2];
+  const [button, link, status] = group.children;
+  row.querySelector = selector => selector === 'button' ? button : null;
+  group.closest = () => row;
+  group.isConnected = true;
+  Object.defineProperty(globalThis, 'fetch', {configurable:true, value:async () => ({
+    ok:true, json:async () => ({...snapshot.board, items:[]}),
+  })});
+  await button.onclick();
+  assert.equal(status.textContent, 'No matching open desk row.');
+  viewer.applyDeskView(viewer.currentBook(), snapshot, viewer.availabilityEpoch, sequence);
+  await Promise.resolve();
+  assert.equal(get('slot-list').children[0].children[2], group);
+  assert.equal(status.textContent, 'No matching open desk row.');
+  assert.equal(link.href, undefined);
+  assert.equal(get('open-count').textContent, '0 open on the desk');
+});
+
+test('a held explicit brief cannot grant a link between a newer board dispatch and its catalogue update', async t => {
+  const item = JSON.parse(readFileSync(new URL('../desk/items/f033.json', import.meta.url)));
+  const {viewer, get} = await page(t, '', [item]);
+  const row = get('slot-list').firstElementChild;
+  const group = row.children[2];
+  const [button, link] = group.children;
+  row.querySelector = selector => selector === 'button' ? button : null;
+  group.closest = () => row;
+  group.isConnected = true;
+
+  const board = {project:{slug:'rescue-routes',state:'open'}, items:[{...item,state:'open'}]};
+  const briefStarted = Promise.withResolvers();
+  const brief = Promise.withResolvers();
+  Object.defineProperty(globalThis, 'fetch', {configurable:true, value:async url => {
+    if (url.endsWith('action=board')) return {ok:true, json:async () => board};
+    assert.ok(url.endsWith('action=brief&item=f033'));
+    briefStarted.resolve();
+    return {ok:true, text:() => brief.promise};
+  }});
+  const checking = button.onclick();
+  await briefStarted.promise;
+  const poll = viewer.startBoardRead();
+  brief.resolve(
+    'Title: ' + item.title + '\nFile: ' + item.slot_path + '\nItem: ' + item.item_id +
+    ' (' + item.points + ' points, merged automatically when the check passes, state open)\n\nAcceptance:\n' +
+    item.acceptance + '\n\nBrief:\n' + item.brief
+  );
+  await checking;
+  assert.equal(link.href, undefined);
+
+  viewer.applyDeskView(viewer.currentBook(), {
+    board:{...board, items:[{...item, state:'reserved'}]}, live:[], available:true,
+    retired:new Set(), accepted:new Set(),
+  }, viewer.availabilityEpoch, poll);
+  const updated = get('slot-list').firstElementChild;
+  assert.equal(updated.attributes.get('data-state'), 'unavailable');
+  assert.equal(updated.children[2].children[1].href, undefined);
+  assert.equal(get('open-count').textContent, '0 open on the desk');
 });

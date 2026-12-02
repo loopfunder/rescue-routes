@@ -1,0 +1,39 @@
+{
+  "item_id": "f219",
+  "title": "Laurel Mill lane",
+  "brief": "Route grain sacks from Laurel collection counters to receiving kitchens. Grain sacks are heavy. Separate incompatible loads before comparing the empty return legs. Fit 34 offers around 5 depot shifts. The sequential dispatcher moves 210 kg in 254 driving minutes. Deliver at least 223 kg across 11 or more orders. Return at least 3 volunteers home within 251 driving minutes in total. Pool at least 4 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 223 kg across 11 or more orders. Return at least 3 volunteers home within 251 driving minutes in total. Pool at least 4 pickups and leave 1 minutes of transit slack on every delivery. Change at least 12% of order links and driven legs against peers. Use the higher slot floor. Reroute shared orders below that floor or for strict subsets of creator seed orders.",
+  "slot_path": "schedules/f219.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "laurel-mill-lane",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 223,
+    "min_orders": 11,
+    "max_drive_min": 251,
+    "min_volunteers": 3,
+    "min_pooled": 4,
+    "min_slack": 1,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Route grain sacks from Laurel collection counters to receiving kitchens. Grain sacks are heavy. Separate incompatible loads before comparing the empty return legs. Fit 34 offers around 5 depot shifts. The sequential dispatcher moves 210 kg in 254 driving minutes.",
+    "preview": "thumbs/slot-f219.svg",
+    "effort": {
+      "minutes": 19,
+      "model": "light",
+      "why": "Pair pickups, then check payloads and return times across 5 depots and 34 offers."
+    },
+    "needs": [
+      "Deliver at least 223 kg across 11 or more orders.",
+      "Return at least 3 volunteers home within 251 driving minutes in total.",
+      "Pool at least 4 pickups and leave 1 minutes of transit slack on every delivery.",
+      "Change at least 12% of order links and driven legs against peers. Use the higher slot floor.",
+      "Reroute shared orders below that floor or for strict subsets of creator seed orders."
+    ]
+  }
+}
