@@ -965,3 +965,57 @@ footer .brand img {
     height: 30px;
   }
 }
+
+#activity-strip, #book-history {
+  margin: 0 0 20px;
+  padding: 15px clamp(12px, 2vw, 26px);
+  border-block: 1px solid var(--line);
+  background: #f0f0e4;
+}
+.strip-head, .history-controls, .presence-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.strip-head { justify-content: space-between; }
+.strip-head h2, #book-history h3 {
+  margin: 0;
+  font: 26px var(--serif);
+}
+.strip-head a, .presence-controls, #desk-updates, .shift-status, #book-history {
+  font-size: 13px;
+}
+#desk-updates ul { margin: 8px 0 0; padding-inline-start: 18px; }
+#desk-updates li { margin-block: 3px; }
+#desk-updates li::marker { color: var(--rust); }
+.presence-controls { padding: 7px 12px; background: var(--cream); color: var(--ink); }
+#visitor-markers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.visitor-marker {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  transform: translate(-50%,-50%); background: #805485; border: 2px solid #fff;
+}
+.history-controls button, .history-controls select {
+  font: inherit; padding: 6px 10px; color: var(--ink);
+  background: var(--paper); border: 1px solid #738171; border-radius: 3px;
+}
+.history-range { display: grid; gap: 4px; margin-block: 14px 5px; }
+#history-slider { width: 100%; accent-color: var(--ink); }
+#history-position { display: block; min-height: 2.5em; }
+#archive-cards p { padding: 12px; border: 1px dashed var(--muted); }
+.history-mode :is(#dispatch,#manifest,#slots,#activity-strip,#replay-status) { display: none; }
+.shift-status { color: var(--muted); }
+.slot-row[data-state='claimed'] .shift-status::before { content: '⚑ '; color: var(--rust); }
+@media (prefers-reduced-motion: no-preference) {
+  .slot-row:is([data-state='submitted'],[data-state='checked'],[data-state='agreeing']) img {
+    animation: check-outline 1s ease-in-out 3 alternate;
+  }
+  .arrived { animation: check-outline 1s ease-out 2 alternate; }
+  @keyframes check-outline { from { outline: 2px solid transparent; } to { outline: 2px solid var(--rust); } }
+}
+.slot-row, .card { position: relative; }
+.visiting {
+  position: absolute; top: 4px; right: 5px; padding: 2px 6px;
+  background: var(--cream); color: #634269; border: 1px solid #b6a3b6;
+  border-radius: 3px; font: 11px var(--mono); pointer-events: none;
+}

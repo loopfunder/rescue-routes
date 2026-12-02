@@ -33,7 +33,7 @@ class Element {
   }
 }
 
-async function page(t, initial) {
+async function page(t, initial, stale = false) {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const ids = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m => [m[1], new Element()]));
   const get = id => ids.get(id);
@@ -42,10 +42,11 @@ async function page(t, initial) {
   city.title = 'Market ward';
   for (const [i, loc] of city.locations.entries()) loc.name = ['Depot', 'Market', 'Pantry'][i];
   const stats = { kg: 12, available: 2, completed: 2, drive: 8, volunteers: 1, pooled: 1, slack: 9 };
-  const good = { ...sample('f004'), stats, baseline: stats, totalKg: 12, author: 'Rae' };
+  const good = { ...sample('f001'), stats, baseline: stats, totalKg: 12, author: 'Rae' };
   const bad = { ...good, id: 'f005', notes: 'Finish with o999 on volunteer v01.' };
   const slow = { ...good, id: 'f006', instance: 'later' };
   const schedules = [good, bad, slow];
+  if (stale) schedules.push({...good,id:'f004'});
   const book = { schedules, items: schedules.map(p => ({ item_id: p.id, detail: { tier: 'starter' } })) };
   let rejectFetch, nextFrame = 0;
   const frames = new Set();
@@ -78,9 +79,9 @@ async function page(t, initial) {
 }
 
 test('a failed replay clears the dispatch and its controls before another selection', async t => {
-  const { get, select, frames } = await page(t, '#f004');
+  const { get, select, frames } = await page(t, '#f001');
   assert.equal(get('kg').textContent, '12');
-  assert.equal(get('download').href, './schedules/f004.json');
+  assert.equal(get('download').href, './schedules/f001.json');
   get('volunteer').onchange({ target: { value: 'v01' } });
   get('manifest-link').onclick();
   get('compare').onclick();
@@ -112,28 +113,34 @@ test('a failed replay clears the dispatch and its controls before another select
   assert.equal(get('comparison').hidden, true);
   for (const id of ['timeline', 'unserved', 'comparison', 'volunteer', 'map-volunteer'])
     assert.equal(get(id).children.length, 0, id);
-  await select('#f004');
+  await select('#f001');
   assert.equal(get('dispatch').hidden, false);
   assert.equal(get('manifest').hidden, false);
   assert.equal(get('replay-status').hidden, true);
-  assert.equal(get('download').href, './schedules/f004.json');
+  assert.equal(get('download').href, './schedules/f001.json');
   assert.equal(get('timeline').children.length, 1);
   assert.ok(get('map').draws > draws);
 });
 
 test('a failed initial detail leaves catalogue navigation working', async t => {
   const { get, select } = await page(t, '#f005');
-  await select('#f004');
+  await select('#f001');
   assert.equal(get('kg').textContent, '12');
   assert.equal(get('play').disabled, false);
 });
 
 test('an older failed shift load cannot clear the newer replay', async t => {
-  const { get, select, failLoad } = await page(t, '#f004');
+  const { get, select, failLoad } = await page(t, '#f001');
   const pending = select('#f006');
-  await select('#f004');
+  await select('#f001');
   failLoad();
   await pending;
   assert.equal(get('name').textContent, 'Market pair');
-  assert.equal(get('download').href, './schedules/f004.json');
+  assert.equal(get('download').href, './schedules/f001.json');
+});
+
+test('an old published index cannot restore the retired pilot before the first desk read', async t => {
+  const {get} = await page(t,'#f004',true);
+  assert.equal(get('cards').children.some(card=>card.hash==='#f004'),false);
+  assert.equal(get('download').href,'./schedules/f001.json');
 });

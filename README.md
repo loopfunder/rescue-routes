@@ -33,3 +33,11 @@ Run `npm test` for the public verifier, integration and workflow tests. Maintain
 The main workflow checks the entire merged inventory, generates the schedule index and thumbnails, then assembles a static Pages artifact. Set Pages to GitHub Actions and require the trusted base check with protected owner-reviewed code on main. Require the desk to recheck the exact head and current base before merging competing contributions. Private repositories skip the Pages deployment.
 
 The ten original benchmark instances are synthetic CC0 data. Schedules are CC BY 4.0 and code is Apache-2.0. See [NOTICE](NOTICE).
+
+### Watch the dispatch book grow
+
+Use **Replay the dispatch book** or open `?replay=1` to follow the collection. The book timeline has its own play, speed and scrub controls. **Back to live** returns to the selected volunteer simulation. Undated published schedules appear together. Withdrawn schedules appear as historical credits at their original point in the timeline.
+
+The live strip reads public desk activity while the tab is visible. An individual claim links to the board after its open shift and brief match the published study. **Show visitors and share my spot** opts into anonymous map presence when the project enables it.
+
+To export the book history, start the Pages preview with `npm run serve`. In another terminal run `node tools/make-replay.mjs` with an existing Playwright Chromium and ffmpeg on the machine. The optional arguments are a viewer URL and output directory. The defaults write `shots/replay.webm` and `shots/replay.jpg`. For the full deployed collection, use a viewer serving the Pages-generated schedule index and thumbnails. Set `PLAYWRIGHT_MODULE` to an existing Playwright module path if it is outside this checkout.

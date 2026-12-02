@@ -238,7 +238,7 @@ export function makeMap(canvas, city, routes, selected) {
       bg.fillText(label, x + 6, y - 6);
     }
   }
-  return (minute) => {
+  const draw = (minute) => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(paper, 0, 0);
     ctx.scale(dpr, dpr);
@@ -260,4 +260,10 @@ export function makeMap(canvas, city, routes, selected) {
       ctx.restore();
     }
   };
+  draw.toScreen = place;
+  draw.toWorld = (px, py) => {
+    const x = (px - ox) / scale, y = (py - oy) / scale;
+    return {x:x * cos + y * sin, y:y * cos - x * sin};
+  };
+  return draw;
 }

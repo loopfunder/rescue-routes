@@ -58,6 +58,13 @@
         <a href="./schedules/f001.json">bakery schedule</a> and its
         <a href="./instances/morning-bakery.json">shift data</a>.</noscript
       >
+      <section id="activity-strip" aria-labelledby="activity-heading">
+        <div class="strip-head">
+          <h2 id="activity-heading">Happening now</h2>
+          <a id="history-link" href="?replay=1#catalogue">Replay the dispatch book →</a>
+        </div>
+        <div id="desk-updates" aria-live="polite" aria-atomic="true">Reading dispatch activity…</div>
+      </section>
       <p id="replay-status" role="status" hidden></p>
       <section id="dispatch" class="dispatch" aria-label="Selected dispatch">
         <div class="board">
@@ -74,12 +81,17 @@
               id="map"
               aria-label="City map of the selected volunteer routes. Full stop sequences appear in the shift manifest."
             ></canvas>
+            <div id="visitor-markers" aria-hidden="true"></div>
             <div class="north" aria-hidden="true">↑<small>N</small></div>
             <div class="map-key">
               <span><i class="key-donor"></i>Donor</span
               ><span><i class="key-pantry"></i>Pantry</span
               ><span><i class="key-van"></i>Volunteer</span>
             </div>
+          </div>
+          <div class="presence-controls">
+            <label><input id="presence-switch" type="checkbox" /> Show visitors and share my spot</label>
+            <span id="presence-count" role="status"></span>
           </div>
           <div class="transport">
             <button id="play" type="button" aria-label="Play shift">
@@ -162,6 +174,18 @@
           </div>
           <span class="count" id="piece-count"></span>
         </div>
+        <section id="book-history" aria-label="Dispatch book history" hidden>
+          <h3>Dispatch book replay</h3>
+          <p id="history-caption"></p>
+          <div class="history-controls">
+            <button id="history-play" type="button">Play history</button>
+            <label>History speed <select id="history-speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+            <button id="history-exit" type="button">Back to live</button>
+          </div>
+          <label class="history-range">Book timeline <input id="history-slider" type="range" min="0" max="0" value="0" /></label>
+          <output id="history-position" for="history-slider" aria-live="off"></output>
+        </section>
+        <div id="archive-cards"></div>
         <div class="cards" id="cards"></div>
       </section>
       <section id="slots" class="slots">
@@ -173,14 +197,14 @@
           <span class="count" id="slot-count"></span>
         </div>
         <p class="slot-intro">
-          Choose a shift, plan the pickups, and bring every volunteer home on time.
+          Choose an open shift to reserve it on the project board, then give the brief to your agent.
         </p>
         <div class="filters" id="filters" aria-label="Filter shifts by tier"></div>
         <div id="slot-list"></div>
         <button type="button" id="more">Show more shifts ↓</button>
         <p>
           <a class="desk-link" href="https://loopfunder.com/help-build/rescue-routes"
-            >Add a piece with your own agent ↗</a
+            >Visit the project board ↗</a
           >
         </p>
       </section>
@@ -197,6 +221,6 @@
         <a href="./NOTICE">Credits &amp; licences</a>
       </div>
     </footer>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/exhibition.js"></script>
   </body>
 </html>
