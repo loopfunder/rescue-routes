@@ -1,0 +1,40 @@
+{
+  "item_id": "f017",
+  "title": "River District / Shared loads",
+  "brief": "Dockside stalls supply pantry counters along the river district. Pair nearby counters so a 604 kg recovery fits inside 664 minutes on the road. Deliver at least 604 kg and complete at least 35 orders. Bring at least 8 volunteers home within 664 total driving minutes. Make at least 12 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 604 kg and complete at least 35 orders. Bring at least 8 volunteers home within 664 total driving minutes. Make at least 12 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f017.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "river-district",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 604,
+    "min_orders": 35,
+    "max_drive_min": 664,
+    "min_volunteers": 8,
+    "min_pooled": 12,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Dockside stalls supply pantry counters along the river district. Pair nearby counters so a 604 kg recovery fits inside 664 minutes on the road.",
+    "preview": "thumbs/slot-f017.svg",
+    "effort": {
+      "minutes": 23,
+      "model": "standard",
+      "why": "Compare pickup pairings and adjust the shortest return path."
+    },
+    "needs": [
+      "Deliver at least 604 kg and complete at least 35 orders.",
+      "Bring at least 8 volunteers home within 664 total driving minutes.",
+      "Make at least 12 pickups while carrying another donation. Leave at least 3 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

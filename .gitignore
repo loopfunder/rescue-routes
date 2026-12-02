@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+*.log
+# CI scratch space; never committed
+scratch/
+base/
+pr.git/
+_site/
+# The initial schedule index ships with the preview. Pages rebuilds it on main.
+.env
+.env.*
+# local hidden directories
+/.*/
+!/.github/
+/witnesses/
+/scratch-schedule-*/
+/scratch-case-*/

@@ -1,0 +1,40 @@
+{
+  "item_id": "f025",
+  "title": "School Pantry / Closing run",
+  "brief": "Breakfast trays leave school kitchens before the lunch crews arrive. Show how 5 or more volunteers can recover 455 kg with seven minutes of cold-chain headroom on every load. Deliver at least 455 kg and complete at least 26 orders. Bring at least 5 volunteers home within 297 total driving minutes. Make at least 9 pickups while carrying another donation. Leave at least 7 min of slack on every delivery. Against each same-shift peer, change at least 24% of order links and 24% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 455 kg and complete at least 26 orders. Bring at least 5 volunteers home within 297 total driving minutes. Make at least 9 pickups while carrying another donation. Leave at least 7 min of slack on every delivery. Against each same-shift peer, change at least 24% of order links and 24% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f025.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "school-pantry",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 455,
+    "min_orders": 26,
+    "max_drive_min": 297,
+    "min_volunteers": 5,
+    "min_pooled": 9,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Breakfast trays leave school kitchens before the lunch crews arrive. Show how 5 or more volunteers can recover 455 kg with seven minutes of cold-chain headroom on every load.",
+    "preview": "thumbs/slot-f025.svg",
+    "effort": {
+      "minutes": 46,
+      "model": "heavy",
+      "why": "Search several batch orders per district and combine their weight and driving tradeoffs."
+    },
+    "needs": [
+      "Deliver at least 455 kg and complete at least 26 orders.",
+      "Bring at least 5 volunteers home within 297 total driving minutes.",
+      "Make at least 9 pickups while carrying another donation. Leave at least 7 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 24% of order links and 24% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

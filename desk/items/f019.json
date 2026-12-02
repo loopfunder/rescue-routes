@@ -1,0 +1,40 @@
+{
+  "item_id": "f019",
+  "title": "Cold Chain Express / Shared loads",
+  "brief": "Chilled cases get just 35 minutes between loading and receipt. Pair nearby counters so a 981 kg recovery fits inside 994 minutes on the road. Deliver at least 981 kg and complete at least 57 orders. Bring at least 11 volunteers home within 994 total driving minutes. Make at least 18 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 981 kg and complete at least 57 orders. Bring at least 11 volunteers home within 994 total driving minutes. Make at least 18 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f019.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "cold-chain-express",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 981,
+    "min_orders": 57,
+    "max_drive_min": 994,
+    "min_volunteers": 11,
+    "min_pooled": 18,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Chilled cases get just 35 minutes between loading and receipt. Pair nearby counters so a 981 kg recovery fits inside 994 minutes on the road.",
+    "preview": "thumbs/slot-f019.svg",
+    "effort": {
+      "minutes": 24,
+      "model": "standard",
+      "why": "Compare pickup pairings and adjust the shortest return path."
+    },
+    "needs": [
+      "Deliver at least 981 kg and complete at least 57 orders.",
+      "Bring at least 11 volunteers home within 994 total driving minutes.",
+      "Make at least 18 pickups while carrying another donation. Leave at least 3 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

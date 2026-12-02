@@ -1,0 +1,11 @@
+{
+  "slug": "rescue-routes",
+  "title": "Rescue Routes",
+  "summary": "Optimize volunteer pickup-and-delivery schedules for expiring food donations under strict vehicle capacities and shift time windows. Every accepted schedule is checked in exact integer arithmetic and replays on an animated city map.",
+  "item_one": "shift slot",
+  "item_many": "shift slots",
+  "built_one": "schedule",
+  "built_many": "schedules",
+  "whole_name": "dispatch book",
+  "site_label": "See the routes"
+}

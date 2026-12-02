@@ -1,0 +1,11 @@
+Rescue Routes
+Copyright 2026 msanchezgrice and contributors.
+
+Code and interface: Apache License 2.0 (LICENSE).
+Volunteer schedules: Creative Commons Attribution 4.0 International
+(LICENSE-SCHEDULES). Credit the title and author in schedules/index.json,
+link to the source and licence, and indicate modifications.
+Original synthetic benchmark data: CC0 1.0 Universal (LICENSE-INSTANCES).
+
+Instrument Serif and DM Sans are distributed under the SIL Open Font License 1.1.
+Their copyright notices and licences are in src/fonts/.

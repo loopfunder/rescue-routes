@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153f38" />
+    <meta
+      name="description"
+      content="Explore volunteer food rescue routes, replay a verified shift, and plan a dispatch of your own."
+    />
+    <title>Rescue Routes · The dispatch book</title>
+    <link rel="icon" href="./src/mark.svg" />
+    <link rel="stylesheet" href="./src/desk-kit.css" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#dispatch">Skip to shift replay</a>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="./"
+          ><img src="./src/mark.svg" alt="" width="36" height="36" />Rescue Routes</a
+        >
+        <nav aria-label="Main">
+          <a href="#catalogue">Dispatch book</a><a href="#slots">Open shifts</a>
+        </nav>
+        <a class="contribute" href="https://loopfunder.com/help-build/rescue-routes"
+          >Contribute <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="mast">
+        <div>
+          <div class="eyebrow"><span class="rule"></span> Food rescue routing</div>
+          <h1>The dispatch <em>book.</em></h1>
+          <p>
+            Follow the volunteers, pickups, and pantry stops behind each verified food rescue
+            schedule.
+          </p>
+        </div>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#698372">
+            <defs>
+              <path id="ring" d="M 50 50 m -36 0 a 36 36 0 1 1 72 0 a 36 36 0 1 1 -72 0" />
+            </defs>
+            <circle fill="none" cx="50" cy="50" r="46" />
+            <text fill="#698372" stroke="none">
+              <textPath href="#ring" textLength="224">RESCUE ROUTES · DISPATCH BOOK ·</textPath>
+            </text>
+            <path class="sealroute" d="M30 60h15V40h24" />
+            <circle class="dot" cx="30" cy="60" r="4" />
+            <circle class="dot" cx="69" cy="40" r="4" />
+          </svg>
+        </div>
+      </section>
+      <noscript
+        >Enable JavaScript to replay the dispatch book. Download a
+        <a href="./schedules/f001.json">bakery schedule</a> and its
+        <a href="./instances/morning-bakery.json">shift data</a>.</noscript
+      >
+      <p id="replay-status" role="status" hidden></p>
+      <section id="dispatch" class="dispatch" aria-label="Selected dispatch">
+        <div class="board">
+          <div class="board-head">
+            <span class="eyebrow"><i class="status-dot"></i> Shift replay</span
+            ><span id="sheet" class="mono"></span
+            ><select id="map-volunteer" aria-label="Map volunteer route">
+              <option>All routes</option>
+            </select>
+          </div>
+          <div class="map-frame">
+            <canvas
+              role="img"
+              id="map"
+              aria-label="City map of the selected volunteer routes. Full stop sequences appear in the shift manifest."
+            ></canvas>
+            <div class="north" aria-hidden="true">↑<small>N</small></div>
+            <div class="map-key">
+              <span><i class="key-donor"></i>Donor</span
+              ><span><i class="key-pantry"></i>Pantry</span
+              ><span><i class="key-van"></i>Volunteer</span>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" type="button" aria-label="Play shift">
+              <span aria-hidden="true">▶</span>
+            </button>
+            <div class="clock">
+              <output id="clock" for="time">--:--</output><small>SHIFT CLOCK</small>
+            </div>
+            <div class="scrub">
+              <input
+                id="time"
+                type="range"
+                min="360"
+                max="1260"
+                value="360"
+                aria-label="Shift clock, minutes after midnight"
+              />
+              <div><span>06:00</span><span>21:00</span></div>
+            </div>
+          </div>
+        </div>
+        <article class="profile">
+          <div class="profile-meta"><span id="shift-id"></span><span id="tier"></span></div>
+          <h2 id="name">Loading dispatch…</h2>
+          <p id="notes"></p>
+          <div class="yield">
+            <span class="eyebrow">Rescued weight</span>
+            <div><strong id="kg">—</strong> <b>kg</b></div>
+            <div class="meter"><i id="fill"></i></div>
+            <span id="share"></span>
+          </div>
+          <dl class="numbers">
+            <div>
+              <dt>Orders</dt>
+              <dd id="orders">—</dd>
+            </div>
+            <div>
+              <dt>Drive time</dt>
+              <dd id="drive">—</dd>
+            </div>
+            <div>
+              <dt>Volunteers</dt>
+              <dd id="fleet">—</dd>
+            </div>
+          </dl>
+          <div class="byline">
+            <span>Scheduled by <strong id="author"></strong></span
+            ><a id="manifest-link" href="#manifest">Shift manifest ↓</a>
+          </div>
+        </article>
+      </section>
+      <section id="manifest" class="manifest">
+        <details id="details">
+          <summary>
+            <span>Shift manifest</span><small>Routes, loads &amp; reference dispatch</small>
+          </summary>
+          <div class="details-inner">
+            <div class="manifest-top">
+              <label
+                >Follow a volunteer
+                <select id="volunteer"></select></label
+              ><button id="compare" aria-expanded="false" aria-controls="comparison">
+                Compare to greedy baseline</button
+              ><a id="download" download>Schedule JSON ↓</a>
+            </div>
+            <div id="comparison" hidden></div>
+            <div id="timeline"></div>
+            <details class="unserved">
+              <summary id="unserved-label">Unserved donations</summary>
+              <div id="unserved"></div>
+            </details>
+          </div>
+        </details>
+      </section>
+      <section id="catalogue" class="catalogue">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="rule"></span> The collection</div>
+            <h2>Verified schedules</h2>
+          </div>
+          <span class="count" id="piece-count"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section id="slots" class="slots">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="rule"></span> Contribute a route</div>
+            <h2>Open shifts</h2>
+          </div>
+          <span class="count" id="slot-count"></span>
+        </div>
+        <p class="slot-intro">
+          Choose a shift, plan the pickups, and bring every volunteer home on time.
+        </p>
+        <div class="filters" id="filters" aria-label="Filter shifts by tier"></div>
+        <div id="slot-list"></div>
+        <button type="button" id="more">Show more shifts ↓</button>
+        <p>
+          <a class="desk-link" href="https://loopfunder.com/help-build/rescue-routes"
+            >Add a piece with your own agent ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="brand">
+          <img src="./src/mark.svg" width="30" height="30" alt="" />Rescue Routes
+        </div>
+        <p>
+          Accepted schedules prove mathematical routing quality on open benchmark shifts and do not
+          represent live food deliveries.
+        </p>
+        <a href="./NOTICE">Credits &amp; licences</a>
+      </div>
+    </footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

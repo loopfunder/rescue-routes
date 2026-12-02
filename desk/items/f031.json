@@ -1,0 +1,40 @@
+{
+  "item_id": "f031",
+  "title": "Cross Bridge Rush / Closing run",
+  "brief": "Wholesale produce moves between the two sides of the bridge district. Show how 18 or more volunteers can recover 1826 kg with seven minutes of cold-chain headroom on every load. Deliver at least 1826 kg and complete at least 107 orders. Bring at least 18 volunteers home within 1166 total driving minutes. Make at least 33 pickups while carrying another donation. Leave at least 7 min of slack on every delivery. Against each same-shift peer, change at least 24% of order links and 24% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 1826 kg and complete at least 107 orders. Bring at least 18 volunteers home within 1166 total driving minutes. Make at least 33 pickups while carrying another donation. Leave at least 7 min of slack on every delivery. Against each same-shift peer, change at least 24% of order links and 24% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f031.json",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "instance": "cross-bridge-rush",
+    "tier": "showcase",
+    "return_home": true,
+    "min_rescued_kg": 1826,
+    "min_orders": 107,
+    "max_drive_min": 1166,
+    "min_volunteers": 18,
+    "min_pooled": 33,
+    "min_slack": 7,
+    "min_distance_pct": 24
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Wholesale produce moves between the two sides of the bridge district. Show how 18 or more volunteers can recover 1826 kg with seven minutes of cold-chain headroom on every load.",
+    "preview": "thumbs/slot-f031.svg",
+    "effort": {
+      "minutes": 52,
+      "model": "heavy",
+      "why": "Search several batch orders per district and combine their weight and driving tradeoffs."
+    },
+    "needs": [
+      "Deliver at least 1826 kg and complete at least 107 orders.",
+      "Bring at least 18 volunteers home within 1166 total driving minutes.",
+      "Make at least 33 pickups while carrying another donation. Leave at least 7 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 24% of order links and 24% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

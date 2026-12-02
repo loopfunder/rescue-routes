@@ -1,0 +1,40 @@
+{
+  "item_id": "f010",
+  "title": "Weekend Harvest / First circuit",
+  "brief": "Produce boxes travel from weekend growers to neighborhood kitchens. Build a first shared run for the dispatch book by moving 1023 kg before the counters close. Deliver at least 1023 kg and complete at least 60 orders. Bring at least 7 volunteers home within 1266 total driving minutes. Make at least 10 pickups while carrying another donation. Leave at least 0 min of slack on every delivery. Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 1023 kg and complete at least 60 orders. Bring at least 7 volunteers home within 1266 total driving minutes. Make at least 10 pickups while carrying another donation. Leave at least 0 min of slack on every delivery. Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f010.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "weekend-harvest",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 1023,
+    "min_orders": 60,
+    "max_drive_min": 1266,
+    "min_volunteers": 7,
+    "min_pooled": 10,
+    "min_slack": 0,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Produce boxes travel from weekend growers to neighborhood kitchens. Build a first shared run for the dispatch book by moving 1023 kg before the counters close.",
+    "preview": "thumbs/slot-f010.svg",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Batch nearby orders and replay the closed tours."
+    },
+    "needs": [
+      "Deliver at least 1023 kg and complete at least 60 orders.",
+      "Bring at least 7 volunteers home within 1266 total driving minutes.",
+      "Make at least 10 pickups while carrying another donation. Leave at least 0 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "item_id": "f005",
+  "title": "School Pantry / First circuit",
+  "brief": "Breakfast trays leave school kitchens before the lunch crews arrive. Build a first shared run for the dispatch book by moving 293 kg before the counters close. Deliver at least 293 kg and complete at least 17 orders. Bring at least 3 volunteers home within 366 total driving minutes. Make at least 3 pickups while carrying another donation. Leave at least 0 min of slack on every delivery. Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 293 kg and complete at least 17 orders. Bring at least 3 volunteers home within 366 total driving minutes. Make at least 3 pickups while carrying another donation. Leave at least 0 min of slack on every delivery. Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f005.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "school-pantry",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 293,
+    "min_orders": 17,
+    "max_drive_min": 366,
+    "min_volunteers": 3,
+    "min_pooled": 3,
+    "min_slack": 0,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Breakfast trays leave school kitchens before the lunch crews arrive. Build a first shared run for the dispatch book by moving 293 kg before the counters close.",
+    "preview": "thumbs/slot-f005.svg",
+    "effort": {
+      "minutes": 10,
+      "model": "light",
+      "why": "Batch nearby orders and replay the closed tours."
+    },
+    "needs": [
+      "Deliver at least 293 kg and complete at least 17 orders.",
+      "Bring at least 3 volunteers home within 366 total driving minutes.",
+      "Make at least 3 pickups while carrying another donation. Leave at least 0 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

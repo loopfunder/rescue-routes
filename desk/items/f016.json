@@ -1,0 +1,40 @@
+{
+  "item_id": "f016",
+  "title": "Midday Grocer / Shared loads",
+  "brief": "Refrigerated produce leaves grocers during the midday receiving window. Pair nearby counters so a 528 kg recovery fits inside 559 minutes on the road. Deliver at least 528 kg and complete at least 31 orders. Bring at least 6 volunteers home within 559 total driving minutes. Make at least 10 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 528 kg and complete at least 31 orders. Bring at least 6 volunteers home within 559 total driving minutes. Make at least 10 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f016.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "midday-grocer",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 528,
+    "min_orders": 31,
+    "max_drive_min": 559,
+    "min_volunteers": 6,
+    "min_pooled": 10,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Refrigerated produce leaves grocers during the midday receiving window. Pair nearby counters so a 528 kg recovery fits inside 559 minutes on the road.",
+    "preview": "thumbs/slot-f016.svg",
+    "effort": {
+      "minutes": 23,
+      "model": "standard",
+      "why": "Compare pickup pairings and adjust the shortest return path."
+    },
+    "needs": [
+      "Deliver at least 528 kg and complete at least 31 orders.",
+      "Bring at least 6 volunteers home within 559 total driving minutes.",
+      "Make at least 10 pickups while carrying another donation. Leave at least 3 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

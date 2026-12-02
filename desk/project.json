@@ -1,0 +1,36 @@
+{
+  "slug": "rescue-routes",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "licence": "Apache-2.0 (code), CC-BY-4.0 (schedules), CC0-1.0 (instances)",
+  "slots": [
+    {
+      "pattern": "^schedules/(?<item>f(?:00[1-9]|0[12][0-9]|03[0-3]))\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 65536,
+      "description": "One volunteer schedule. See docs/FORMAT.md."
+    }
+  ],
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "index.html",
+    "schedules/index.json",
+    "package.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-SCHEDULES",
+    "NOTICE",
+    ".gitignore",
+    "instances/**",
+    "thumbs/**",
+    "LICENSE-INSTANCES"
+  ]
+}

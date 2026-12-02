@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "catalog": "schedules",
+  "index": "schedules/index.json",
+  "checker": "schedule.mjs",
+  "stage": "schedule",
+  "registry": "build-schedules-index.mjs",
+  "seedIds": [
+    "f001",
+    "f002",
+    "f003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "schedules",
+    "instances",
+    "thumbs",
+    "LICENSE",
+    "LICENSE-SCHEDULES",
+    "LICENSE-INSTANCES",
+    "NOTICE"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "item_id": "f018",
+  "title": "Evening Market / Shared loads",
+  "brief": "Staggered volunteer starts follow the evening market closing circuit. Pair nearby counters so a 865 kg recovery fits inside 884 minutes on the road. Deliver at least 865 kg and complete at least 50 orders. Bring at least 10 volunteers home within 884 total driving minutes. Make at least 16 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 865 kg and complete at least 50 orders. Bring at least 10 volunteers home within 884 total driving minutes. Make at least 16 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f018.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "evening-market",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 865,
+    "min_orders": 50,
+    "max_drive_min": 884,
+    "min_volunteers": 10,
+    "min_pooled": 16,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Staggered volunteer starts follow the evening market closing circuit. Pair nearby counters so a 865 kg recovery fits inside 884 minutes on the road.",
+    "preview": "thumbs/slot-f018.svg",
+    "effort": {
+      "minutes": 24,
+      "model": "standard",
+      "why": "Compare pickup pairings and adjust the shortest return path."
+    },
+    "needs": [
+      "Deliver at least 865 kg and complete at least 50 orders.",
+      "Bring at least 10 volunteers home within 884 total driving minutes.",
+      "Make at least 16 pickups while carrying another donation. Leave at least 3 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

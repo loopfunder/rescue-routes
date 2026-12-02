@@ -1,0 +1,40 @@
+{
+  "item_id": "f006",
+  "title": "Midday Grocer / First circuit",
+  "brief": "Refrigerated produce leaves grocers during the midday receiving window. Build a first shared run for the dispatch book by moving 500 kg before the counters close. Deliver at least 500 kg and complete at least 29 orders. Bring at least 4 volunteers home within 636 total driving minutes. Make at least 5 pickups while carrying another donation. Leave at least 0 min of slack on every delivery. Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 500 kg and complete at least 29 orders. Bring at least 4 volunteers home within 636 total driving minutes. Make at least 5 pickups while carrying another donation. Leave at least 0 min of slack on every delivery. Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f006.json",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "instance": "midday-grocer",
+    "tier": "starter",
+    "return_home": true,
+    "min_rescued_kg": 500,
+    "min_orders": 29,
+    "max_drive_min": 636,
+    "min_volunteers": 4,
+    "min_pooled": 5,
+    "min_slack": 0,
+    "min_distance_pct": 12
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Refrigerated produce leaves grocers during the midday receiving window. Build a first shared run for the dispatch book by moving 500 kg before the counters close.",
+    "preview": "thumbs/slot-f006.svg",
+    "effort": {
+      "minutes": 10,
+      "model": "light",
+      "why": "Batch nearby orders and replay the closed tours."
+    },
+    "needs": [
+      "Deliver at least 500 kg and complete at least 29 orders.",
+      "Bring at least 4 volunteers home within 636 total driving minutes.",
+      "Make at least 5 pickups while carrying another donation. Leave at least 0 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 12% of order links and 12% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}

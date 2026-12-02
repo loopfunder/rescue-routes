@@ -1,0 +1,40 @@
+{
+  "item_id": "f022",
+  "title": "Metro Lunch Surge / Shared loads",
+  "brief": "Lunch counters release prepared trays in overlapping waves. Pair nearby counters so a 1597 kg recovery fits inside 1623 minutes on the road. Deliver at least 1597 kg and complete at least 93 orders. Bring at least 17 volunteers home within 1623 total driving minutes. Make at least 28 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "acceptance": "One new schedule up to 65,536 bytes. Follow docs/FORMAT.md. Deliver at least 1597 kg and complete at least 93 orders. Bring at least 17 volunteers home within 1623 total driving minutes. Make at least 28 pickups while carrying another donation. Leave at least 3 min of slack on every delivery. Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor. If the share of differing orders is below that floor, change how the shared orders are routed. Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders.",
+  "slot_path": "schedules/f022.json",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "instance": "metro-lunch-surge",
+    "tier": "standard",
+    "return_home": true,
+    "min_rescued_kg": 1597,
+    "min_orders": 93,
+    "max_drive_min": 1623,
+    "min_volunteers": 17,
+    "min_pooled": 28,
+    "min_slack": 3,
+    "min_distance_pct": 18
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Lunch counters release prepared trays in overlapping waves. Pair nearby counters so a 1597 kg recovery fits inside 1623 minutes on the road.",
+    "preview": "thumbs/slot-f022.svg",
+    "effort": {
+      "minutes": 26,
+      "model": "standard",
+      "why": "Compare pickup pairings and adjust the shortest return path."
+    },
+    "needs": [
+      "Deliver at least 1597 kg and complete at least 93 orders.",
+      "Bring at least 17 volunteers home within 1623 total driving minutes.",
+      "Make at least 28 pickups while carrying another donation. Leave at least 3 min of slack on every delivery.",
+      "Against each same-shift peer, change at least 18% of order links and 18% of driven legs. Use the higher slot floor.",
+      "If the share of differing orders is below that floor, change how the shared orders are routed.",
+      "Also reroute shared orders when one schedule serves a strict subset of a creator seed's orders."
+    ]
+  }
+}
