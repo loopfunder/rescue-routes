@@ -558,6 +558,11 @@ th {
   white-space: nowrap;
   color: var(--muted);
 }
+#piece-count {
+  white-space: normal;
+  text-align: right;
+  max-width: 36ch;
+}
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -853,8 +858,12 @@ footer a {
   .section-head .count {
     font-size: 9px;
   }
-  .slots .section-head {
+  .slots .section-head,
+  .catalogue .section-head {
     flex-wrap: wrap;
+  }
+  #piece-count {
+    text-align: left;
   }
   #slot-count {
     white-space: normal;
