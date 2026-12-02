@@ -1,0 +1,68 @@
+{
+  "id": "f024",
+  "instance": "morning-bakery",
+  "title": "Every Rack Home with Room to Spare",
+  "notes": "Stagger departures between drivers.",
+  "routes": [
+    {"volunteer": "v01", "stops": [
+      {"order": "o001", "action": "pickup", "arrive_min": 398},
+      {"order": "o016", "action": "pickup", "arrive_min": 399},
+      {"order": "o011", "action": "pickup", "arrive_min": 405},
+      {"order": "o016", "action": "dropoff", "arrive_min": 412},
+      {"order": "o011", "action": "dropoff", "arrive_min": 414},
+      {"order": "o001", "action": "dropoff", "arrive_min": 418},
+      {"order": "o006", "action": "pickup", "arrive_min": 427},
+      {"order": "o021", "action": "pickup", "arrive_min": 429},
+      {"order": "o021", "action": "dropoff", "arrive_min": 438},
+      {"order": "o006", "action": "dropoff", "arrive_min": 443}
+    ]},
+    {"volunteer": "v02", "stops": [
+      {"order": "o012", "action": "pickup", "arrive_min": 402},
+      {"order": "o002", "action": "pickup", "arrive_min": 408},
+      {"order": "o017", "action": "pickup", "arrive_min": 410},
+      {"order": "o012", "action": "dropoff", "arrive_min": 419},
+      {"order": "o017", "action": "dropoff", "arrive_min": 421},
+      {"order": "o022", "action": "pickup", "arrive_min": 429},
+      {"order": "o007", "action": "pickup", "arrive_min": 431},
+      {"order": "o002", "action": "dropoff", "arrive_min": 438},
+      {"order": "o022", "action": "dropoff", "arrive_min": 440},
+      {"order": "o007", "action": "dropoff", "arrive_min": 445}
+    ]},
+    {"volunteer": "v03", "stops": [
+      {"order": "o008", "action": "pickup", "arrive_min": 406},
+      {"order": "o023", "action": "pickup", "arrive_min": 408},
+      {"order": "o008", "action": "dropoff", "arrive_min": 420},
+      {"order": "o003", "action": "pickup", "arrive_min": 428},
+      {"order": "o018", "action": "pickup", "arrive_min": 429},
+      {"order": "o013", "action": "pickup", "arrive_min": 434},
+      {"order": "o003", "action": "dropoff", "arrive_min": 443},
+      {"order": "o023", "action": "dropoff", "arrive_min": 444},
+      {"order": "o018", "action": "dropoff", "arrive_min": 449},
+      {"order": "o013", "action": "dropoff", "arrive_min": 451}
+    ]},
+    {"volunteer": "v04", "stops": [
+      {"order": "o004", "action": "pickup", "arrive_min": 410},
+      {"order": "o019", "action": "pickup", "arrive_min": 412},
+      {"order": "o004", "action": "dropoff", "arrive_min": 423},
+      {"order": "o014", "action": "pickup", "arrive_min": 432},
+      {"order": "o014", "action": "dropoff", "arrive_min": 440},
+      {"order": "o019", "action": "dropoff", "arrive_min": 442},
+      {"order": "o009", "action": "pickup", "arrive_min": 450},
+      {"order": "o024", "action": "pickup", "arrive_min": 451},
+      {"order": "o009", "action": "dropoff", "arrive_min": 461},
+      {"order": "o024", "action": "dropoff", "arrive_min": 466}
+    ]},
+    {"volunteer": "v05", "stops": [
+      {"order": "o015", "action": "pickup", "arrive_min": 414},
+      {"order": "o025", "action": "pickup", "arrive_min": 418},
+      {"order": "o005", "action": "pickup", "arrive_min": 423},
+      {"order": "o020", "action": "pickup", "arrive_min": 424},
+      {"order": "o015", "action": "dropoff", "arrive_min": 434},
+      {"order": "o020", "action": "dropoff", "arrive_min": 435},
+      {"order": "o010", "action": "pickup", "arrive_min": 444},
+      {"order": "o025", "action": "dropoff", "arrive_min": 452},
+      {"order": "o005", "action": "dropoff", "arrive_min": 453},
+      {"order": "o010", "action": "dropoff", "arrive_min": 457}
+    ]}
+  ]
+}
