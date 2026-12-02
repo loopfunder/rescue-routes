@@ -12,6 +12,8 @@ const mime = {
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
   '.json': 'application/json',
+  '.jpg': 'image/jpeg',
+  '.webm': 'video/webm',
   '.woff2': 'font/woff2',
 };
 export function publicFile(url) {

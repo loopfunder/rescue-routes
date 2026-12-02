@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir _site
-          cp -R index.html src schedules instances thumbs LICENSE-INSTANCES LICENSE LICENSE-SCHEDULES NOTICE _site/
+          cp -R index.html src schedules instances thumbs shots LICENSE-INSTANCES LICENSE LICENSE-SCHEDULES NOTICE _site/
 
       - uses: actions/upload-pages-artifact@v3
         if: ${{ !github.event.repository.private }}

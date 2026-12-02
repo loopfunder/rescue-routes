@@ -98,7 +98,7 @@ if (import.meta.main) {
         reducedMotion: 'reduce',
       });
       await page.route('**/*', (route) =>
-        route.request().method() === 'GET' ? route.continue_() : route.abort(),
+        route.request().method() === 'GET' ? route.continue() : route.abort(),
       );
       await page.goto(url.href);
       await captureReplay(page, resolve(process.argv[3] || 'shots'));
